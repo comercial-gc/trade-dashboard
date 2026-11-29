@@ -1,11 +1,12 @@
 {
  "versao": 1,
- "gerado_em": "2026-11-28T12:11:58Z",
+ "gerado_em": "2026-11-29T12:12:07Z",
  "mes": "2026-11",
  "ate": 26,
- "limite": 27,
+ "limite": 28,
  "dias_faltando": [
-  27
+  27,
+  28
  ],
  "dias_sem_visitacao": [],
  "protegidos": [],
