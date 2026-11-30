@@ -32,7 +32,10 @@ permissions:
 
 jobs:
   trade:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, pc-paulo]   # 30/11/2026: runner no PC do Paulo (cota de minutos do GitHub)
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
 
