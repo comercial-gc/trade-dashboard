@@ -1,0 +1,8 @@
+{
+  // 30/11/2026: Trade Dashboard na Cloudflare (sai do GitHub Pages, que gastava minutos do GitHub Actions)
+  "name": "trade-dashboard",
+  "compatibility_date": "2026-08-26",
+  "assets": {
+    "directory": "."
+  }
+}

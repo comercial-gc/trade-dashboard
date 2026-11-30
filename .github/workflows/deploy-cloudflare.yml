@@ -1,0 +1,29 @@
+name: Publicar na Cloudflare
+# 30/11/2026: o Trade saiu do GitHub Pages (gastava minutos do Actions). Publica no Worker trade-dashboard
+# (https://trade-dashboard.comercial-ti.workers.dev) pelo wrangler do PC do Paulo (login OAuth da conta comercial.ti).
+# push = commits feitos do PC; workflow_run = commits dos workflows (commit com GITHUB_TOKEN não dispara push).
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Números diários do Trade (trade_diario.json)", "Religar trade_patch.js no index.html"]
+    types: [completed]
+  workflow_dispatch:
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: [self-hosted, pc-paulo]
+    defaults:
+      run:
+        shell: 'C:\Users\paulo.santos\AppData\Local\Programs\Git\bin\bash.exe --noprofile --norc -eo pipefail {0}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: wrangler deploy
+        env:
+          NODE_OPTIONS: --use-system-ca
+        run: |
+          for i in 1 2 3; do npx -y wrangler deploy && exit 0; sleep 20; done; exit 1
