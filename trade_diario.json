@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-11-30T12:46:59Z",
+ "gerado_em": "2026-11-30T13:47:24Z",
  "mes": "2026-11",
  "ate": 29,
  "limite": 29,
@@ -27,9 +27,9 @@
    "I": 164.0,
    "J": 0.0,
    "K": 53567.4,
-   "M": 2880.0,
+   "M": 2923.0,
    "O": 4389.0,
-   "S": 233686.5
+   "S": 237513.5
   },
   {
    "dia": 2,
@@ -38,9 +38,9 @@
    "I": 167.0,
    "J": 0.0,
    "K": 47589.0,
-   "M": 2460.0,
+   "M": 2481.0,
    "O": 4101.0,
-   "S": 202576.0
+   "S": 204445.0
   },
   {
    "dia": 3,
@@ -49,9 +49,9 @@
    "I": 3.0,
    "J": 123.0,
    "K": 29071.0,
-   "M": 2554.0,
+   "M": 2605.0,
    "O": 4223.0,
-   "S": 208145.5
+   "S": 212328.5
   },
   {
    "dia": 4,
@@ -60,9 +60,9 @@
    "I": 5.0,
    "J": 105.0,
    "K": 31869.5,
-   "M": 2169.0,
+   "M": 2180.0,
    "O": 3630.0,
-   "S": 175167.0
+   "S": 176207.5
   },
   {
    "dia": 5,
@@ -71,9 +71,9 @@
    "I": 11.0,
    "J": 0.0,
    "K": 30489.5,
-   "M": 2231.0,
+   "M": 2292.0,
    "O": 3531.0,
-   "S": 176396.0
+   "S": 181380.0
   },
   {
    "dia": 6,
@@ -82,9 +82,9 @@
    "I": 7.0,
    "J": 202.0,
    "K": 56686.5,
-   "M": 1759.0,
+   "M": 1808.0,
    "O": 2828.0,
-   "S": 136956.0
+   "S": 141139.0
   },
   {
    "dia": 7,
@@ -93,9 +93,9 @@
    "I": 90.0,
    "J": 41.0,
    "K": 38555.0,
-   "M": 2760.0,
+   "M": 2780.0,
    "O": 3541.0,
-   "S": 230041.5
+   "S": 231438.0
   },
   {
    "dia": 8,
@@ -104,9 +104,9 @@
    "I": 103.0,
    "J": 0.0,
    "K": 81149.0,
-   "M": 1165.0,
+   "M": 1228.0,
    "O": 1665.0,
-   "S": 93411.5
+   "S": 98751.5
   },
   {
    "dia": 9,
@@ -115,9 +115,9 @@
    "I": 12.0,
    "J": 110.0,
    "K": 40260.5,
-   "M": 2077.0,
+   "M": 2124.0,
    "O": 3292.0,
-   "S": 166686.5
+   "S": 170424.5
   },
   {
    "dia": 10,
@@ -126,9 +126,9 @@
    "I": 17.0,
    "J": 215.0,
    "K": 36358.0,
-   "M": 2287.0,
+   "M": 2333.0,
    "O": 3837.0,
-   "S": 185887.5
+   "S": 189837.5
   },
   {
    "dia": 11,
@@ -137,9 +137,9 @@
    "I": 14.0,
    "J": 30.0,
    "K": 26365.5,
-   "M": 3203.0,
+   "M": 3321.0,
    "O": 4915.0,
-   "S": 262440.5
+   "S": 271696.5
   },
   {
    "dia": 12,
@@ -170,9 +170,9 @@
    "I": 111.0,
    "J": 14.0,
    "K": 53136.0,
-   "M": 2661.0,
+   "M": 2707.0,
    "O": 4037.0,
-   "S": 213630.5
+   "S": 217360.5
   },
   {
    "dia": 15,
@@ -181,9 +181,9 @@
    "I": 85.0,
    "J": 0.0,
    "K": 42048.5,
-   "M": 2440.0,
+   "M": 2512.0,
    "O": 4054.0,
-   "S": 198912.5
+   "S": 205087.5
   },
   {
    "dia": 16,
@@ -192,9 +192,9 @@
    "I": 6.0,
    "J": 0.0,
    "K": 30374.5,
-   "M": 1716.0,
+   "M": 1743.0,
    "O": 2840.0,
-   "S": 135534.5
+   "S": 138026.5
   },
   {
    "dia": 17,
@@ -203,9 +203,9 @@
    "I": 8.0,
    "J": 341.0,
    "K": 49161.5,
-   "M": 1987.0,
+   "M": 2133.0,
    "O": 3275.0,
-   "S": 160495.0
+   "S": 172215.5
   },
   {
    "dia": 18,
@@ -214,9 +214,9 @@
    "I": 11.0,
    "J": 95.0,
    "K": 23171.5,
-   "M": 2910.0,
+   "M": 3029.0,
    "O": 4527.0,
-   "S": 240150.0
+   "S": 249139.0
   },
   {
    "dia": 19,
@@ -225,9 +225,9 @@
    "I": 3.0,
    "J": 387.0,
    "K": 59242.0,
-   "M": 3038.0,
+   "M": 3073.0,
    "O": 4777.0,
-   "S": 245353.5
+   "S": 248201.5
   },
   {
    "dia": 20,
@@ -236,9 +236,9 @@
    "I": 150.0,
    "J": 59.0,
    "K": 58318.0,
-   "M": 3105.0,
+   "M": 3351.0,
    "O": 4914.0,
-   "S": 249658.0
+   "S": 269892.0
   },
   {
    "dia": 21,
@@ -247,9 +247,9 @@
    "I": 134.0,
    "J": 0.0,
    "K": 57808.5,
-   "M": 3182.0,
+   "M": 3461.0,
    "O": 4695.0,
-   "S": 260061.0
+   "S": 283953.5
   },
   {
    "dia": 22,
@@ -258,9 +258,9 @@
    "I": 66.0,
    "J": 31.0,
    "K": 45329.0,
-   "M": 2790.0,
+   "M": 2811.0,
    "O": 4586.0,
-   "S": 226993.0
+   "S": 228684.0
   },
   {
    "dia": 23,
@@ -269,9 +269,9 @@
    "I": 18.0,
    "J": 74.0,
    "K": 36501.0,
-   "M": 2883.0,
+   "M": 3015.0,
    "O": 4532.0,
-   "S": 236519.0
+   "S": 246938.5
   },
   {
    "dia": 24,
@@ -280,9 +280,9 @@
    "I": 8.0,
    "J": 175.0,
    "K": 32610.5,
-   "M": 2663.0,
+   "M": 2824.0,
    "O": 4586.0,
-   "S": 217667.0
+   "S": 230975.0
   },
   {
    "dia": 25,
@@ -291,9 +291,9 @@
    "I": 14.0,
    "J": 237.0,
    "K": 48846.0,
-   "M": 2208.0,
+   "M": 2263.0,
    "O": 3575.0,
-   "S": 177664.0
+   "S": 182127.0
   },
   {
    "dia": 26,
@@ -302,39 +302,39 @@
    "I": 3.0,
    "J": 36.0,
    "K": 50370.5,
-   "M": 907.0,
+   "M": 1135.0,
    "O": 1614.0,
-   "S": 72260.5
+   "S": 91190.0
   },
   {
    "dia": 27,
-   "C": 270.0,
+   "C": 232.0,
    "E": 1621.0,
    "I": 20.0,
    "J": 0.0,
-   "K": 22575.5,
+   "K": 18657.5,
    "M": 3059.0,
    "O": 4478.0,
    "S": 247536.0
   },
   {
    "dia": 28,
-   "C": 551.0,
+   "C": 503.0,
    "E": 2740.0,
    "I": 111.0,
    "J": 39.0,
-   "K": 41821.5,
+   "K": 37956.5,
    "M": 2755.0,
    "O": 4073.0,
    "S": 222218.0
   },
   {
    "dia": 29,
-   "C": 770.0,
+   "C": 681.0,
    "E": 4128.0,
    "I": 58.0,
    "J": 0.0,
-   "K": 63855.6,
+   "K": 55591.0,
    "M": 1287.0,
    "O": 1724.0,
    "S": 102719.5
@@ -346,7 +346,7 @@
    [
     "C2 RIO VIAGENS E TURISMO S.A.",
     977,
-    2734
+    3220
    ],
    [
     "ONERIO PASS INGRESSOS E ACESSOS",
@@ -356,17 +356,22 @@
    [
     "ETOURSBRAZIL DMC OPERADORA DE TURISMO LTDA",
     0,
-    2634
+    2669
    ],
    [
     "MIGUEL LEONARDO PEPE QUERALES",
     0,
-    2561
+    2599
    ],
    [
     "RLBM TRANSPORTES E TURISMO LTDA",
     0,
-    2070
+    2143
+   ],
+   [
+    "GETYOURGUIDE DEUTSCHLAND GMBH",
+    0,
+    1608
    ],
    [
     "FERNANDO R FERNANDES TRANSPORTE LTDA",
@@ -376,22 +381,17 @@
    [
     "HYD BRAZILIAN TOURS / IN BUZIOS",
     23,
-    1535
+    1575
    ],
    [
-    "GETYOURGUIDE DEUTSCHLAND GMBH",
+    "THE SINGULAR CLUB LTDA",
     0,
-    1549
+    1532
    ],
    [
     "BRAZIL OFFICIAL DMC TOURS AND EVENTS LTDA-ME",
     0,
     1516
-   ],
-   [
-    "THE SINGULAR CLUB LTDA",
-    0,
-    1506
    ],
    [
     "FERIAS RIO VIAGENS E TURISMO LTDA",
@@ -406,7 +406,7 @@
    [
     "HIGH CLASS TAXI AEREO LTDA",
     459,
-    813
+    820
    ],
    [
     "GIULIA VALENTINI",
@@ -421,22 +421,22 @@
    [
     "BRASIL SHOW TURISMO LTDA",
     0,
-    1096
+    1106
    ],
    [
     "JS AGENCIAS DE VIAGENS E TURISMO LTDA",
     0,
-    1053
+    1069
    ],
    [
     "BEATRIZ TIMOTEO BRAZ",
     0,
-    998
+    1046
    ],
    [
     "GALLERY VIAGENS E TURISMO LTDA",
     0,
-    779
+    781
    ],
    [
     "WESLEY EMANUEL SANTOS ALVES DA SILVA",
@@ -454,6 +454,11 @@
     723
    ],
    [
+    "MLJ TRANSPORTE LTDA",
+    0,
+    698
+   ],
+   [
     "ERIKA SOUSA DE SA",
     0,
     688
@@ -464,9 +469,9 @@
     683
    ],
    [
-    "MLJ TRANSPORTE LTDA",
+    "CARIOCA TROPICAL TURISMO LTDA",
     0,
-    675
+    668
    ],
    [
     "RUHM TURISMO",
@@ -476,12 +481,12 @@
    [
     "SMART RIO",
     0,
-    605
+    607
    ],
    [
-    "CARIOCA TROPICAL TURISMO LTDA",
-    0,
-    602
+    "MARKTOUR",
+    23,
+    548
    ],
    [
     "M A N BRITTO PASSEIOS TURISTICOS - ME",
@@ -489,14 +494,19 @@
     561
    ],
    [
-    "MARKTOUR",
-    20,
-    530
+    "BRAZIL EXPEDITION PASSEIOS TURISTICOS LTDA",
+    0,
+    551
    ],
    [
     "EL SHERPA TURISMO LTDA",
     0,
     549
+   ],
+   [
+    "RAFAEL NEVES DE ARAUJO",
+    0,
+    520
    ],
    [
     "VICTOR HUGO VALERIANO",
@@ -514,11 +524,6 @@
     513
    ],
    [
-    "RAFAEL NEVES DE ARAUJO",
-    0,
-    513
-   ],
-   [
     "MARINHO TURISMO BUZIOS LTDA",
     133,
     373
@@ -526,7 +531,7 @@
    [
     "DOUGLAS PIENTZNAUER DE MORAES",
     0,
-    492
+    498
    ],
    [
     "JEEP TUOR / SOBRE TERRA",
@@ -541,7 +546,12 @@
    [
     "KINGS / KING TURISMO",
     0,
-    454
+    469
+   ],
+   [
+    "RIO SUNNY TOURS TURISMO LTDA",
+    0,
+    442
    ],
    [
     "PEPE RIO TOURS LTDA",
@@ -552,11 +562,6 @@
     "J. G. JORGE TURISMO",
     0,
     426
-   ],
-   [
-    "RIO SUNNY TOURS TURISMO LTDA",
-    0,
-    421
    ],
    [
     "ICD - INGRESSO COM DESCONTO",
@@ -571,7 +576,7 @@
    [
     "HEADOUT EXPERIENCES",
     0,
-    376
+    381
    ],
    [
     "GUSTAVO ELIAS ANDOLPHI LIZCANO",
@@ -611,7 +616,7 @@
    [
     "ILSON BARRETO",
     0,
-    249
+    253
    ],
    [
     "W 40 EMPREENDIMENTOS IMOBILIARIOS LTDA",
@@ -621,12 +626,17 @@
    [
     "ANDREWS MARQUES DE SOUZA",
     0,
-    242
+    244
    ],
    [
     "QUEL TOUR LTDA",
     0,
     239
+   ],
+   [
+    "ALEXANDRE ALVES ROBERTO",
+    0,
+    224
    ],
    [
     "ANTONIO CARLOS GOMES",
@@ -637,11 +647,6 @@
     "OTON TURISMO SIMPLES PURA",
     0,
     222
-   ],
-   [
-    "ALEXANDRE ALVES ROBERTO",
-    0,
-    220
    ],
    [
     "JOAO VITOR CAMPOS BARBOSA",
@@ -674,6 +679,11 @@
     170
    ],
    [
+    "RIO MAXIMO",
+    0,
+    203
+   ],
+   [
     "WALLACE DIAS MEDEIROS",
     0,
     203
@@ -682,6 +692,11 @@
     "FELIPE DE MELO CRUZ PEREIRA",
     0,
     199
+   ],
+   [
+    "JRT VIAGENS E TURISMO LTDA",
+    0,
+    195
    ],
    [
     "DANIEL DE SOUZA MARINS",
@@ -699,9 +714,14 @@
     190
    ],
    [
-    "RIO MAXIMO",
+    "KM TURISMO RIO LTDA",
     0,
-    188
+    190
+   ],
+   [
+    "RODRIGO RIBEIRO PAES PEREIRA",
+    0,
+    186
    ],
    [
     "LUCAS ALEXANDER MORAES DA COSTA",
@@ -709,22 +729,7 @@
     183
    ],
    [
-    "JRT VIAGENS E TURISMO LTDA",
-    0,
-    181
-   ],
-   [
-    "KM TURISMO RIO LTDA",
-    0,
-    175
-   ],
-   [
     "CLA ESTACIONAMENTO LTDA",
-    0,
-    174
-   ],
-   [
-    "RODRIGO RIBEIRO PAES PEREIRA",
     0,
     174
    ],
@@ -769,6 +774,11 @@
     151
    ],
    [
+    "CLEBER SANTOS",
+    0,
+    149
+   ],
+   [
     "DIEGO ALMEIDA BARBOSA DA SILVA",
     0,
     149
@@ -784,6 +794,11 @@
     146
    ],
    [
+    "ALMIR DOS SANTOS FERREIRA",
+    0,
+    144
+   ],
+   [
     "DANIEL VAZQUEZ AMORIN CARDOZO",
     0,
     143
@@ -792,6 +807,11 @@
     "MURILO SANTOS",
     0,
     143
+   ],
+   [
+    "CITY TOUR RJ FRETAMENTO E TURISMO LTDA",
+    0,
+    142
    ],
    [
     "FUNDACAO BRADESCO",
@@ -809,17 +829,12 @@
     140
    ],
    [
-    "CLEBER SANTOS",
-    0,
-    139
-   ],
-   [
-    "ALMIR DOS SANTOS FERREIRA",
+    "MARCOS VINICIUS FERREIRA ANDRADE",
     0,
     137
    ],
    [
-    "MARCOS VINICIUS FERREIRA ANDRADE",
+    "RHUANN RODRIGUES",
     0,
     137
    ],
@@ -829,9 +844,9 @@
     133
    ],
    [
-    "RHUANN RODRIGUES",
+    "FABRICIO PLACIDES ARTULANO",
     0,
-    130
+    129
    ],
    [
     "YANN NASCIMENTO DOS SANTOS",
@@ -839,9 +854,9 @@
     129
    ],
    [
-    "FABRICIO PLACIDES ARTULANO",
+    "MARCOS JOSE MONTEIRO",
     0,
-    127
+    126
    ],
    [
     "CLUB WEB SERVIÇOS DIGITAIS LTDA",
@@ -869,11 +884,6 @@
     119
    ],
    [
-    "MARCOS JOSE MONTEIRO",
-    0,
-    119
-   ],
-   [
     "CREW ONLY LTDA",
     0,
     118
@@ -896,7 +906,7 @@
    [
     "CARLOS ALBERTO FIRMO ALVES",
     0,
-    104
+    112
    ],
    [
     "CARLOS HENRIQUE ROSA DOS SANTOS",
@@ -904,14 +914,19 @@
     104
    ],
    [
-    "CITY TOUR RJ FRETAMENTO E TURISMO LTDA",
+    "MARIA JESUS DE ARAUJO GUZMAN",
     0,
-    104
+    103
    ],
    [
     "CLEUBER DA SILVA SANTOS",
     0,
     102
+   ],
+   [
+    "WALTER MACHADO JUNIOR",
+    0,
+    101
    ],
    [
     "RUBENS GABRIEL SOBRINHO JUNIOR",
@@ -920,11 +935,6 @@
    ],
    [
     "CLAUDIO EDUARDO DE MORAES",
-    0,
-    99
-   ],
-   [
-    "MARIA JESUS DE ARAUJO GUZMAN",
     0,
     99
    ],
@@ -939,11 +949,6 @@
     93
    ],
    [
-    "WALTER MACHADO JUNIOR",
-    0,
-    98
-   ],
-   [
     "RIO INSIDER ADVENTURES LTDA",
     0,
     97
@@ -956,7 +961,7 @@
    [
     "NILSON ROSA JUNIOR",
     0,
-    93
+    95
    ],
    [
     "3B TOUR AND TRAVEL LTDA",
@@ -989,6 +994,16 @@
     88
    ],
    [
+    "THIAGO GODOI DE CASTRO",
+    0,
+    88
+   ],
+   [
+    "RONALDO ARMANDO",
+    0,
+    87
+   ],
+   [
     "TATIANA LEMOS DE CARVALHO",
     0,
     87
@@ -1014,9 +1029,19 @@
     83
    ],
    [
+    "SEBASTIAO VERLINGUE DA SILVA FILHO",
+    0,
+    82
+   ],
+   [
     "THAIAN NASCIMENTO DA SILVA",
     0,
     82
+   ],
+   [
+    "BRAZIL CONNECTION TURISMO RECEPTIVO LTDA",
+    5,
+    74
    ],
    [
     "LEONARDO MOURA DE OLIVEIRA DE JESUS",
@@ -1034,21 +1059,6 @@
     74
    ],
    [
-    "THIAGO GODOI DE CASTRO",
-    0,
-    78
-   ],
-   [
-    "SEBASTIAO VERLINGUE DA SILVA FILHO",
-    0,
-    76
-   ],
-   [
-    "BRAZIL EXPEDITION PASSEIOS TURISTICOS LTDA",
-    0,
-    75
-   ],
-   [
     "LEANDRO DOS SANTOS GALDINO",
     0,
     73
@@ -1062,11 +1072,6 @@
     "CLEITON VIEIRA MONTEIRO",
     71,
     0
-   ],
-   [
-    "BRAZIL CONNECTION TURISMO RECEPTIVO LTDA",
-    5,
-    65
    ],
    [
     "BRUNO SERGIO DOS SANTOS DE ANDRADE - MEI",
@@ -1094,14 +1099,19 @@
     68
    ],
    [
-    "RONALDO ARMANDO",
+    "RAQUEL DOS SANTOS",
     0,
-    67
+    66
    ],
    [
     "DIOGO SANTANNA DE SOUZA",
     0,
     60
+   ],
+   [
+    "FABIO SILVA RIBEIRO",
+    34,
+    26
    ],
    [
     "GGIR TURISMO RECEPTIVO LTDA",
@@ -1134,6 +1144,11 @@
     58
    ],
    [
+    "JOAO VICTOR BASILIO DE MORAES SOBRINHO",
+    0,
+    58
+   ],
+   [
     "ALEXANDRE DE MORAES SERPA",
     0,
     57
@@ -1142,6 +1157,11 @@
     "AM&G TRANSP TUR LTDA",
     0,
     57
+   ],
+   [
+    "BRUNO LUIZ DIAS",
+    1,
+    56
    ],
    [
     "LEONARDO SOLIDADE DOS SANTOS PEREIRA",
@@ -1159,11 +1179,6 @@
     56
    ],
    [
-    "FABIO SILVA RIBEIRO",
-    34,
-    22
-   ],
-   [
     "GUIA RIO DE JANEIRO 021 LTDA",
     0,
     56
@@ -1179,14 +1194,14 @@
     44
    ],
    [
-    "BRUNO LUIZ DIAS",
-    1,
-    54
-   ],
-   [
     "NORMANDY AGENCIA DE VIAGEM E TURISMO LTDA",
     55,
     0
+   ],
+   [
+    "RENATO JOSE MOREIRA JUNIOR",
+    0,
+    53
    ],
    [
     "RIO ALEGRIA TRAVEL & LOCADORA LTDA",
@@ -1204,9 +1219,9 @@
     44
    ],
    [
-    "JOAO VICTOR BASILIO DE MORAES SOBRINHO",
-    0,
-    52
+    "MARCELO VIEIRA MENDES",
+    1,
+    51
    ],
    [
     "ANDRE ZAVA FERNANDES",
@@ -1229,14 +1244,24 @@
     51
    ],
    [
+    "JUAN SALVADOR ECHEVERRIA MARZAN",
+    0,
+    51
+   ],
+   [
     "L DE C HIPOLITO AGENCIA DE VIAGENS EIRELI",
+    0,
+    51
+   ],
+   [
+    "MARCOS SEQUEIRA",
     0,
     51
    ],
    [
     "FABIANO BERNARDO DA SILVA",
     0,
-    49
+    50
    ],
    [
     "FERNANDA COELHO DA SILVA",
@@ -1244,24 +1269,9 @@
     49
    ],
    [
-    "MARCELO VIEIRA MENDES",
-    1,
-    48
-   ],
-   [
     "MILENA PAULA BARBOSA DA SILVA",
     0,
     49
-   ],
-   [
-    "RENATO JOSE MOREIRA JUNIOR",
-    0,
-    48
-   ],
-   [
-    "RAQUEL DOS SANTOS",
-    0,
-    47
    ],
    [
     "YURI MARTINS DE CARVALHO",
@@ -1279,6 +1289,11 @@
     46
    ],
    [
+    "MARCELO SALOMAO MIGUEL",
+    9,
+    37
+   ],
+   [
     "FRANCISCO EDUARDO JOSE DA SILVA",
     0,
     45
@@ -1294,9 +1309,9 @@
     45
    ],
    [
-    "MARCOS SEQUEIRA",
+    "JOAO CARLOS BRANDAO",
     0,
-    45
+    44
    ],
    [
     "MATHEUS WAGNER DOS SANTOS",
@@ -1344,11 +1359,6 @@
     40
    ],
    [
-    "JUAN SALVADOR ECHEVERRIA MARZAN",
-    0,
-    40
-   ],
-   [
     "MARCELO CAETANO VIEIRA DA SILVA",
     0,
     40
@@ -1386,7 +1396,7 @@
    [
     "ALEANDRO LUCIO DA SILVA",
     0,
-    36
+    37
    ],
    [
     "FILIPE SANTOS GARCIA",
@@ -1414,9 +1424,9 @@
     24
    ],
    [
-    "JOAO CARLOS BRANDAO",
-    0,
-    33
+    "EMERSON MOTTA DA SILVA",
+    4,
+    29
    ],
    [
     "WAGNER GONCALVES FERNANDES",
@@ -1435,6 +1445,11 @@
    ],
    [
     "SIDNEY DENNER BEZERRA MASCARENHAS",
+    0,
+    32
+   ],
+   [
+    "ULISSES ARAUJO MATIAS",
     0,
     32
    ],
@@ -1459,12 +1474,12 @@
     31
    ],
    [
-    "ULISSES ARAUJO MATIAS",
+    "ALEXANDRO DA SILVA GOMES DOS SANTOS",
     0,
-    31
+    30
    ],
    [
-    "ALEXANDRO DA SILVA GOMES DOS SANTOS",
+    "CONEXOES OPERADORA DE TURISMO LTDA",
     0,
     30
    ],
@@ -1507,11 +1522,6 @@
     "DAVID JACOB MADURO VELLOSO",
     0,
     28
-   ],
-   [
-    "EMERSON MOTTA DA SILVA",
-    4,
-    23
    ],
    [
     "FRANK HOPFE",
@@ -1564,6 +1574,11 @@
     25
    ],
    [
+    "BRUNO FAGUNDES VASCONCELOS",
+    0,
+    25
+   ],
+   [
     "CLEBER NEVES DA SILVA FERREIRA",
     0,
     25
@@ -1574,19 +1589,14 @@
     25
    ],
    [
-    "MARCELO SALOMAO MIGUEL",
-    9,
-    16
-   ],
-   [
-    "BRUNO FAGUNDES VASCONCELOS",
-    0,
-    24
-   ],
-   [
     "CARLOS ALBERTO SOARES DA SILVA",
     0,
     24
+   ],
+   [
+    "ANDERSON BARBOSA PEREIRA",
+    0,
+    23
    ],
    [
     "MAURICIO DE AZEVEDO DUTRA",
@@ -1602,11 +1612,6 @@
     "RAMON VIANA BARBOSA MOURA",
     0,
     23
-   ],
-   [
-    "ANDERSON BARBOSA PEREIRA",
-    0,
-    22
    ],
    [
     "JULIA DE OLIVEIRA BARBOSA",
@@ -1649,6 +1654,11 @@
     20
    ],
    [
+    "DOUGLAS FERNANDES DE CARVALHO",
+    0,
+    20
+   ],
+   [
     "GLAUCO JOSE SANTOS",
     0,
     20
@@ -1664,6 +1674,21 @@
     20
    ],
    [
+    "ALAN NOBRE BANDEIRA DA SILVA",
+    0,
+    19
+   ],
+   [
+    "CARLOS EDUARDO MONTESINOS DE NAVARRO GIACOMOCARLOS",
+    0,
+    19
+   ],
+   [
+    "EDUARDO NOOGUEIRA DO OUTEIRO",
+    0,
+    19
+   ],
+   [
     "MARIO DIAS",
     0,
     19
@@ -1672,11 +1697,6 @@
     "PAULO JOSE",
     3,
     16
-   ],
-   [
-    "DOUGLAS FERNANDES DE CARVALHO",
-    0,
-    18
    ],
    [
     "FABRICIO RANGEL XAVIER",
@@ -1702,11 +1722,6 @@
     "VALDINEI DOS SANTOS NEVES",
     0,
     18
-   ],
-   [
-    "ALAN NOBRE BANDEIRA DA SILVA",
-    0,
-    17
    ],
    [
     "ALVARO JUNIO LESSA BARBOSA",
@@ -1765,6 +1780,11 @@
    ],
    [
     "RONALDO DE MORAES COUTO",
+    0,
+    16
+   ],
+   [
+    "ULYSSES DINIZ",
     0,
     16
    ],
@@ -1839,11 +1859,6 @@
     7
    ],
    [
-    "CARLOS EDUARDO MONTESINOS DE NAVARRO GIACOMOCARLOS",
-    0,
-    13
-   ],
-   [
     "JIRI GIRCAK SERVICOS",
     0,
     13
@@ -1884,6 +1899,11 @@
     12
    ],
    [
+    "LEONARDO ROBERTO DE GOIS PINHEIRO",
+    0,
+    12
+   ],
+   [
     "MARIANA PILLER CARVALHO DE OLIVEIRA",
     0,
     12
@@ -1919,12 +1939,12 @@
     11
    ],
    [
-    "RICARDO DA SILVA CALDEIRA",
+    "NILTON GONCALVES VIANA",
     0,
     11
    ],
    [
-    "ULYSSES DINIZ",
+    "RICARDO DA SILVA CALDEIRA",
     0,
     11
    ],
@@ -1974,11 +1994,6 @@
     9
    ],
    [
-    "CONEXOES OPERADORA DE TURISMO LTDA",
-    0,
-    9
-   ],
-   [
     "DIEGO MAIA LOPES DA SILVA",
     5,
     4
@@ -1989,17 +2004,7 @@
     9
    ],
    [
-    "LEONARDO ROBERTO DE GOIS PINHEIRO",
-    0,
-    9
-   ],
-   [
     "MARCELO DA SILVA MACEDO",
-    0,
-    9
-   ],
-   [
-    "NILTON GONCALVES VIANA",
     0,
     9
    ],
@@ -2072,6 +2077,11 @@
     "MARCOS DE ALMEIRDA TEIXEIRA",
     0,
     7
+   ],
+   [
+    "PEDRO LIBER ECHEVERRIA MARZAN",
+    1,
+    6
    ],
    [
     "DANIEL GONTIJO",
@@ -2157,11 +2167,6 @@
     "MRCIO ALVES MENDES",
     0,
     5
-   ],
-   [
-    "PEDRO LIBER ECHEVERRIA MARZAN",
-    1,
-    4
    ],
    [
     "PHILIPPE ALVES TEIXEIRA",
@@ -2339,11 +2344,6 @@
     0
    ],
    [
-    "EDUARDO NOOGUEIRA DO OUTEIRO",
-    0,
-    3
-   ],
-   [
     "ERIVELTO DELFIM GOMES",
     0,
     3
@@ -2372,11 +2372,6 @@
     "LUCIANO DA SILVA MENDES",
     0,
     3
-   ],
-   [
-    "MIGUEL BELTRAN",
-    3,
-    0
    ],
    [
     "RODRIGO DA SILVA RICARDO",
@@ -2535,6 +2530,11 @@
    ],
    [
     "MARCOS PAULO CORREIA BRITES",
+    2,
+    0
+   ],
+   [
+    "MIGUEL BELTRAN",
     2,
     0
    ],
