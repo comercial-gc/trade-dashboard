@@ -39,9 +39,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+      - run: |   # 30/11/2026: Python do PC num venv próprio (setup-python esbarra no certificado da rede)
+          V="$(cygpath -u "$RUNNER_TOOL_CACHE")/venv-${{ github.event.repository.name }}"
+          [ -x "$V/Scripts/python.exe" ] || python -m venv "$V"
+          cygpath -w "$V/Scripts" >> "$GITHUB_PATH"
 
       - name: Instalar dependências
         run: pip install google-api-python-client==2.140.0 google-auth==2.34.0 openpyxl==3.1.5
