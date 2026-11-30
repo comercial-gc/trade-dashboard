@@ -22,7 +22,7 @@ jobs:
     runs-on: [self-hosted, pc-paulo]   # 30/11/2026: runner no PC do Paulo (cota de minutos do GitHub)
     defaults:
       run:
-        shell: bash
+        shell: 'C:\Users\paulo.santos\AppData\Local\Programs\Git\bin\bash.exe --noprofile --norc -eo pipefail {0}'
     steps:
       - uses: actions/checkout@v4
       - name: Recolocar carregador
