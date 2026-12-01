@@ -189,7 +189,7 @@
   var ABAS = {
     mar: ['trade'], acum: ['trade'], hist: ['trade'], share: ['trade'],
     cli: ['topcli'], imm: ['intel', 'tradePai'],
-    obz: ['trade', 'escolar'], ind: ['brutos'], ori: ['brutos'], op: ['compras'], canc: ['canc'], tres: ['t3p'], cup: ['cup']
+    obz: ['trade'], esc: ['escolar'], ind: ['brutos'], ori: ['brutos'], op: ['compras'], canc: ['canc'], tres: ['t3p'], cup: ['cup']
   };
   FONTES.tradePai = { label: 'Paineiras (Trade e visitação)', get: function () { return FONTES.trade.get(['Paineiras']); } };
 

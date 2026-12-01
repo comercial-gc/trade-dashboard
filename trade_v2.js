@@ -367,8 +367,7 @@
       '<div class="sec-s">Saldo = meta mensal − realizado acumulado (' + REF_TXT + '). Meta já batida aparece como "acima", nunca como saldo negativo.</div></div><span class="badge">' + REF_TXT + '</span></div>';
     html += '<div class="cli-kpis-ag" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">' +
       saldoCard('Trade · AquaRio', obzMes(IDX, 'a'), COR.a, 'bilhetes') +
-      saldoCard('Trade · Paineiras', obzMes(IDX, 'p'), COR.p, 'bilhetes') +
-      saldoCard('Visitação Escolar · AquaRio', escMes(IDX), '#E8A820', 'escolares') + '</div>';
+      saldoCard('Trade · Paineiras', obzMes(IDX, 'p'), COR.p, 'bilhetes') + '</div>';
     // ---- gráfico Trade x OBZ
     var ms = [];
     for (var i = 0; i <= IDX; i++) ms.push(obzMes(i, k));
@@ -376,15 +375,7 @@
       '<div class="cc-s">Barras = realizado (verde: meta batida; âmbar: 95 a 99,9%; vermelho: abaixo de 95%; no mês em andamento a comparação é com a meta proporcional aos dias já passados) · linha = meta OBZ · tracejado = 2025 no mesmo período · ' + mesLbl(ym(2026, IDX)) + ' ' + REF_TXT + '</div></div>' +
       '<div style="height:260px"><canvas id="tv2-c-obz"></canvas></div></div>';
     html += tabelaOBZ(ms, function (o) { return anteriorTrade(o.i, k); }, 'Trade');
-    // ---- Escolar
-    var es = [];
-    for (var j = 0; j <= IDX; j++) es.push(escMes(j));
-    html += '<div class="sec" style="margin-top:18px"><div><div class="sec-t">VISITAÇÃO ESCOLAR X OBZ · AQUARIO</div>' +
-      '<div class="sec-s">Escolar = bilhetes ESCOLA da planilha TRADE (separado do Trade geral) · meta = linha "Meta trade 26" da coluna Escolas</div></div></div>';
-    html += '<div class="cc" style="margin-bottom:14px"><div class="cc-h"><div class="cc-t">Escolar realizado x meta · AquaRio · 2026</div><div class="cc-s">Meses sem meta cadastrada ficam sem atingimento</div></div>' +
-      '<div style="height:240px"><canvas id="tv2-c-esc"></canvas></div></div>';
-    html += tabelaOBZ(es, function (o) { return anteriorEsc(o.i); }, 'Escolar');
-    html += aviso('ℹ️ <strong>Como ler:</strong> realizado e meta vêm da planilha TRADE (linha "Parcial:", a mesma do fechamento com o time). ' +
+    html += aviso('ℹ️ <strong>Escolar</strong> (meta, receita, share e escolas) está na aba <strong>🎒 Escolas - Trade</strong>. <strong>Como ler:</strong> realizado e meta vêm da planilha TRADE (linha "Parcial:", a mesma do fechamento com o time). ' +
       'O mês em andamento é comparado com 2025 até o mesmo dia e com o mês anterior pela <strong>média diária</strong>, para não comparar parcial com mês inteiro. ' +
       'BioParque fica fora: saiu do grupo em ago/26.');
     pg.innerHTML = html;
@@ -394,12 +385,6 @@
       { type: 'line', label: '2025 (mesmo período)', data: ms.map(function (o) { return o.r25 || null; }), borderColor: '#9AA9B4', borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, order: 1 },
       { label: 'Realizado 2026', data: ms.map(function (o) { return o.real; }), backgroundColor: cores, borderRadius: 4, order: 2 }] },
       options: { scales: eixos(), plugins: { tooltip: { callbacks: { afterBody: function (it) { var o = ms[it[0].dataIndex]; return o.meta ? 'Atingimento: ' + pf(o.real / o.meta) + (o.fechado ? '' : ' (' + REF_TXT + ')') : 'Sem meta'; } } } } } });
-    var coresE = es.map(function (o) { return corAting(o); });
-    grafico('tv2-c-esc', { type: 'bar', data: { labels: es.map(function (o) { return MES[o.i]; }), datasets: [
-      { type: 'line', label: 'Meta', data: es.map(function (o) { return o.meta || null; }), borderColor: tinta(), borderWidth: 2, pointRadius: 3, order: 0 },
-      { type: 'line', label: '2025 (mesmo período)', data: es.map(function (o) { return o.r25 || null; }), borderColor: '#9AA9B4', borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, order: 1 },
-      { label: 'Escolar 2026', data: es.map(function (o) { return o.real; }), backgroundColor: coresE, borderRadius: 4, order: 2 }] },
-      options: { scales: eixos() } });
   }
   function tabelaOBZ(lista, anterior, nome) {
     var h = '<div class="cc" style="margin-bottom:14px;overflow-x:auto"><table class="cli-tbl"><thead><tr><th>Mês</th><th style="text-align:right">Meta OBZ</th><th style="text-align:right">Realizado</th>' +
@@ -1823,18 +1808,213 @@
     };
   }
 
+  // ================================================================ ESCOLAS - TRADE (01/12/2026, pedido do Paulo)
+  // Aba com tudo que e Escolar (AquaRio): meta OBZ, receita, share e as escolas atendidas. Reune os blocos que estavam em OBZ, no
+  // Mes e no Acumulado (que sairam de la). Todo bilhete de categoria escolar e Trade (regra do Paulo). Sem meta de receita.
+  // Bilhetes e share = planilha TRADE (D); receita Escolar = CARD (trade_extra.json); receita do Trade = planilha (hist26 / receita2025).
+  var escEstado = { sub: 'mes', mes: null, busca: '', tipo: 'pag', ord: 'visitas' };
+  var ESC_SUBS = [['mes', '📅 Mês'], ['meta', '🎯 Meta (OBZ)'], ['hist', '📈 Histórico e acumulado'], ['rec', '💰 Receita'], ['lista', '🏫 Escolas atendidas']];
+  DADOS.escLista = null;
+  getJSON('trade_escolas_lista.json', false).then(function (j) { DADOS.escLista = j; if (window.__tv2Pagina === 'esc') renderEsc(); });
+  function brl0(v) { return v == null || isNaN(v) ? '-' : 'R$ ' + Math.round(v).toLocaleString('pt-BR'); }
+  function brlK(v) { return v == null || isNaN(v) ? '-' : v >= 1e6 ? 'R$ ' + (v / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' mi' : v >= 1e3 ? 'R$ ' + (v / 1e3).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' : brl(v); }
+  function escSerie(ano, i) { var S = (D.appaiEscolarHist || {}).serie || []; return (S[(ano - 2025) * 12 + i] || {}).aqua || null; }
+  function escBil(ano, i) { var a = escSerie(ano, i); return a ? a.escolas : null; }
+  function escTrade(ano, i) { var a = escSerie(ano, i); return a ? a.trade : null; }
+  function escParque(ano, i) { var a = escSerie(ano, i); return a ? a.parque : null; }
+  // receita Escolar do mes (R$) e bilhetes do CARD, somando os dias do trade_extra.json
+  function escRec(ano, i) {
+    var dias = DADOS.extra && DADOS.extra.aquario && DADOS.extra.aquario.dias;
+    if (!dias) return null;
+    var pre = ano + '-' + String(i + 1).padStart(2, '0'), v = 0, q = 0, tem = false;
+    Object.keys(dias).forEach(function (d) { if (d.indexOf(pre) === 0) { v += dias[d][1] || 0; q += dias[d][0] || 0; tem = true; } });
+    return tem ? { v: v, q: q } : null;
+  }
+  // receita do Trade AquaRio do mes (planilha): 2026 = hist26.receita_aqua, 2025 = receita2025.mensal.aqua
+  function escRecTrade(ano, i) {
+    var v = ano === 2026 ? (D.hist26 || {}).receita_aqua : ((D.receita2025 || {}).mensal || {}).aqua;
+    return v && v[i] ? v[i] : null;
+  }
+  function escFechados() { var u = carUltFechado(), l = []; for (var i = 0; i <= u; i++) l.push(i); return l; }
+  function escCab() {
+    return '<div class="cc" style="padding:10px 14px;margin-bottom:14px">' + seg('tv2-esc-sub', ESC_SUBS, escEstado.sub, function (v) { escEstado.sub = v; renderEsc(); }) + '</div>';
+  }
+  function renderEsc() {
+    var box = el('tv2-esc-corpo');
+    if (!box) return;
+    if (!DADOS.carregado || !D.appaiEscolarHist) { carregando('tv2-esc-corpo', 'trade_indicadores.json'); return; }
+    ['tv2-esc-g1', 'tv2-esc-g2', 'tv2-esc-g3', 'tv2-c-esc'].forEach(kill);
+    ({ mes: escVMes, meta: escVMeta, hist: escVHist, rec: escVRec, lista: escVLista }[escEstado.sub] || escVMes)(box);
+  }
+  // ---- Mes
+  function escVMes(box) {
+    var fech = escFechados(), mi = escEstado.mes == null ? IDX : Number(escEstado.mes);
+    if (mi > IDX) mi = IDX;
+    var o = escMes(mi), r = escRec(2026, mi), r25 = escRec(2025, mi), tr = escTrade(2026, mi), pq = escParque(2026, mi), rt = escRecTrade(2026, mi), rt25 = escRecTrade(2025, mi);
+    var parcial = !o.fechado;
+    var html = escCab() + '<div class="cc" style="padding:12px 14px;margin-bottom:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end">' +
+      controle('Mês', '<select class="cli-select" id="tv2-esc-mes">' + (function () { var h = ''; for (var i = IDX; i >= 0; i--) h += '<option value="' + i + '"' + (i === mi ? ' selected' : '') + '>' + MES[i] + '/26' + (i === IDX && !MA.isFechado ? ' (parcial)' : '') + '</option>'; return h; })() + '</select>') +
+      '<div class="cc-s" style="max-width:520px">' + (parcial ? 'Mês em andamento (' + REF_TXT + '): sem comparação com 2025 inteiro, para não comparar parcial com mês fechado.' : 'Mês fechado.') + '</div></div>';
+    html += '<div class="cli-kpis-ag" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">' + saldoCard('Bilhetes escolares · AquaRio', o, '#E8A820', 'escolares') + '</div>';
+    html += '<div class="cli-kpis-ag">' +
+      kpi('Bilhetes escolares', nf(o.real), parcial ? 'parcial até dia ' + o.dia : (o.r25 ? 'vs ' + nf(o.r25) + ' em ' + MES[mi] + '/25' : ''), parcial ? null : (o.r25 ? pill(varPct(o.real, o.r25)) : null)) +
+      kpi('% do Trade', tr ? pf(o.real / tr) : '-', 'de ' + nf(tr) + ' bilhetes do Trade') +
+      kpi('% do parque', pq ? pf(o.real / pq) : '-', 'de ' + nf(pq) + ' visitantes do AquaRio') +
+      kpi('Receita escolar', r ? brlK(r.v) : '-', r && !parcial && r25 ? 'vs ' + brlK(r25.v) + ' em ' + MES[mi] + '/25' : (r ? 'preço pago pelos bilhetes escolares' : ''), r && !parcial && r25 ? pill(varPct(r.v, r25.v)) : null) +
+      kpi('% da receita do Trade', r && rt ? pf(r.v / rt) : '-', rt ? 'de ' + brlK(rt) + ' de receita do Trade' : '') +
+      kpi('Valor médio por bilhete', r && r.q ? brl(r.v / r.q) : '-', r ? 'receita ÷ ' + nf(r.q) + ' bilhetes (CARD)' : '') + '</div>';
+    html += '<div class="cc" style="margin-bottom:14px"><div class="cc-t">Bilhetes escolares por dia · ' + MES[mi] + '/26</div><div class="cc-s">Dia da utilização · pico em dia útil, quase nada no fim de semana</div><div style="height:240px"><canvas id="tv2-esc-g1"></canvas></div></div>';
+    html += aviso('ℹ️ <strong>Escolar = bilhete de categoria escolar, e todo bilhete escolar é Trade.</strong> Bilhetes e % vêm da planilha TRADE; receita e valor por bilhete do CARD (preço pago, por dia de utilização). Não existe meta de receita.');
+    box.innerHTML = html;
+    el('tv2-esc-mes').onchange = function () { escEstado.mes = this.value; renderEsc(); };
+    var dias = (DADOS.extra && DADOS.extra.aquario && DADOS.extra.aquario.dias) || {}, pre = '2026-' + String(mi + 1).padStart(2, '0'), ks = Object.keys(dias).filter(function (d) { return d.indexOf(pre) === 0; }).sort();
+    grafico('tv2-esc-g1', { type: 'bar', data: { labels: ks.map(function (d) { return d.slice(8) ; }), datasets: [{ label: 'Bilhetes escolares', data: ks.map(function (d) { return dias[d][0] || 0; }), backgroundColor: '#E8A820', borderRadius: 3 }] },
+      options: { scales: eixos(), plugins: { legend: { display: false }, tooltip: { callbacks: { afterBody: function (it) { var v = dias[ks[it[0].dataIndex]][1]; return v == null ? '' : 'Receita: ' + brl0(v); } } } } } });
+  }
+  // ---- Meta (OBZ)
+  function escVMeta(box) {
+    var es = [];
+    for (var j = 0; j <= IDX; j++) es.push(escMes(j));
+    var html = escCab() + '<div class="sec" style="margin-top:6px"><div><div class="sec-t">META ESCOLAR (OBZ) · AQUARIO · ' + (MA.nome || '') + '</div>' +
+      '<div class="sec-s">Meta = linha "Meta trade 26" da coluna Escolas da planilha TRADE. Saldo = meta − realizado; meta batida aparece como "acima".</div></div><span class="badge">' + REF_TXT + '</span></div>';
+    html += '<div class="cli-kpis-ag" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">' + saldoCard('Visitação Escolar · AquaRio', escMes(IDX), '#E8A820', 'escolares') + '</div>';
+    html += '<div class="cc" style="margin-bottom:14px"><div class="cc-h"><div class="cc-t">Escolar realizado x meta · AquaRio · 2026</div><div class="cc-s">Verde: meta batida · âmbar: 95 a 99,9% · vermelho: abaixo de 95% · linha = meta · tracejado = 2025 · meses sem meta ficam sem atingimento</div></div>' +
+      '<div style="height:260px"><canvas id="tv2-c-esc"></canvas></div></div>';
+    html += tabelaOBZ(es, function (o) { return anteriorEsc(o.i); }, 'Escolar');
+    html += aviso('ℹ️ <strong>Como ler:</strong> o mês em andamento é comparado com 2025 até o mesmo dia e com o mês anterior pela média diária, para não comparar parcial com mês inteiro. BioParque fica fora: saiu do grupo em ago/26.');
+    box.innerHTML = html;
+    var coresE = es.map(function (o) { return corAting(o); });
+    grafico('tv2-c-esc', { type: 'bar', data: { labels: es.map(function (o) { return MES[o.i]; }), datasets: [
+      { type: 'line', label: 'Meta', data: es.map(function (o) { return o.meta || null; }), borderColor: tinta(), borderWidth: 2, pointRadius: 3, order: 0 },
+      { type: 'line', label: '2025 (mesmo período)', data: es.map(function (o) { return o.r25 || null; }), borderColor: '#9AA9B4', borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, order: 1 },
+      { label: 'Escolar 2026', data: es.map(function (o) { return o.real; }), backgroundColor: coresE, borderRadius: 4, order: 2 }] }, options: { scales: eixos() } });
+  }
+  // ---- Historico e acumulado (so meses fechados)
+  function escVHist(box) {
+    var fe = escFechados(), a26 = 0, a25 = 0, t26 = 0, t25 = 0, p26 = 0, p25 = 0;
+    fe.forEach(function (i) { a26 += escBil(2026, i) || 0; a25 += escBil(2025, i) || 0; t26 += escTrade(2026, i) || 0; t25 += escTrade(2025, i) || 0; p26 += escParque(2026, i) || 0; p25 += escParque(2025, i) || 0; });
+    var per = fe.length ? 'Jan-' + MES[fe[fe.length - 1]] : '';
+    var html = escCab() + '<div class="sec" style="margin-top:6px"><div><div class="sec-t">HISTÓRICO E ACUMULADO · ESCOLAR · AQUARIO</div><div class="sec-s">Só meses fechados (o mês em andamento entra quando fechar), 2026 contra o mesmo mês de 2025.</div></div><span class="badge">' + per + '/26</span></div>';
+    html += '<div class="cli-kpis-ag">' + kpi('Acumulado ' + per + '/26', nf(a26), 'bilhetes escolares', pill(varPct(a26, a25))) + kpi('Acumulado ' + per + '/25', nf(a25), 'mesmo período do ano anterior') +
+      kpi('% do Trade (acumulado)', pf(t26 ? a26 / t26 : null), 'em 2025: ' + pf(t25 ? a25 / t25 : null)) + kpi('% do parque (acumulado)', pf(p26 ? a26 / p26 : null), 'em 2025: ' + pf(p25 ? a25 / p25 : null)) + '</div>';
+    html += '<div class="row2" style="margin-bottom:14px"><div class="cc"><div class="cc-t">Bilhetes escolares por mês</div><div class="cc-s">2025 e 2026</div><div style="height:240px"><canvas id="tv2-esc-g1"></canvas></div></div>' +
+      '<div class="cc"><div class="cc-t">% do Trade por mês</div><div class="cc-s">Escolar ÷ Trade, 2025 e 2026</div><div style="height:240px"><canvas id="tv2-esc-g2"></canvas></div></div></div>';
+    html += '<div class="cc" style="overflow-x:auto"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="cli-seg-btn" style="background:var(--navy);color:#fff;border-color:var(--navy)" id="tv2-esc-xls">⬇️ Excel</button></div><table class="cli-tbl"><thead><tr><th>Mês</th><th style="text-align:right">Bilhetes 2026</th><th style="text-align:right">2025</th><th style="text-align:right">Δ %</th>' +
+      '<th style="text-align:right">% Trade 2026</th><th style="text-align:right">% Trade 2025</th><th style="text-align:right">Δ pp</th><th style="text-align:right">% parque 2026</th><th style="text-align:right">% parque 2025</th><th style="text-align:right">Δ pp</th></tr></thead><tbody>';
+    var linhas = [['Acumulado ' + per, a26, a25, t26, t25, p26, p25, true]];
+    fe.slice().reverse().forEach(function (i) { linhas.push([MES[i] + '/26', escBil(2026, i), escBil(2025, i), escTrade(2026, i), escTrade(2025, i), escParque(2026, i), escParque(2025, i), false]); });
+    var xl = [['Mês', 'Bilhetes 2026', 'Bilhetes 2025', 'Δ %', '% Trade 2026', '% Trade 2025', '% parque 2026', '% parque 2025']];
+    linhas.forEach(function (l) {
+      var s26 = l[3] ? l[1] / l[3] : null, s25 = l[4] ? l[2] / l[4] : null, q26 = l[5] ? l[1] / l[5] : null, q25 = l[6] ? l[2] / l[6] : null;
+      html += '<tr' + (l[7] ? ' style="font-weight:700;background:color-mix(in srgb,#E8A820 10%,var(--white))"' : '') + '><td>' + l[0] + '</td><td style="text-align:right">' + nf(l[1]) + '</td><td style="text-align:right">' + nf(l[2]) + '</td><td style="text-align:right">' + pill(varPct(l[1], l[2])) + '</td>' +
+        '<td style="text-align:right">' + pf(s26) + '</td><td style="text-align:right">' + pf(s25) + '</td><td style="text-align:right">' + (s26 != null && s25 != null ? sinal((s26 - s25) * 100, function (x) { return x.toFixed(1).replace('.', ','); }) + ' pp' : '-') + '</td>' +
+        '<td style="text-align:right">' + pf(q26) + '</td><td style="text-align:right">' + pf(q25) + '</td><td style="text-align:right">' + (q26 != null && q25 != null ? sinal((q26 - q25) * 100, function (x) { return x.toFixed(1).replace('.', ','); }) + ' pp' : '-') + '</td></tr>';
+      xl.push([l[0], l[1], l[2], l[2] ? Math.round((l[1] / l[2] - 1) * 1000) / 10 : '', s26 == null ? '' : Math.round(s26 * 1000) / 10, s25 == null ? '' : Math.round(s25 * 1000) / 10, q26 == null ? '' : Math.round(q26 * 1000) / 10, q25 == null ? '' : Math.round(q25 * 1000) / 10]);
+    });
+    html += '</tbody></table></div>';
+    box.innerHTML = html;
+    var S = (D.appaiEscolarHist || {}).serie || [], lab = S.map(function (x) { return x.label; });
+    grafico('tv2-esc-g1', { type: 'line', data: { labels: lab, datasets: [{ label: 'Bilhetes escolares', data: S.map(function (x) { return x.aqua ? x.aqua.escolas : null; }), borderColor: '#E8A820', backgroundColor: '#E8A820', borderWidth: 2, pointRadius: 3, tension: .25 }] }, options: { scales: eixos(), plugins: { legend: { display: false } } } });
+    grafico('tv2-esc-g2', { type: 'line', data: { labels: lab, datasets: [{ label: '% do Trade', data: S.map(function (x) { return x.aqua ? x.aqua.escShareTrade : null; }), borderColor: '#1F7A8C', backgroundColor: '#1F7A8C', borderWidth: 2, pointRadius: 3, tension: .25 }] },
+      options: { scales: eixos({ y: { beginAtZero: true, grid: { color: grade().grid }, ticks: { color: grade().txt, font: { size: 10 }, callback: function (v) { return v + '%'; } } } }), plugins: { legend: { display: false } } } });
+    el('tv2-esc-xls').onclick = function () { if (typeof XLSX === 'undefined') return; var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(xl), 'Escolar'); XLSX.writeFile(wb, 'escolas_trade_historico.xlsx'); };
+  }
+  // ---- Receita
+  function escVRec(box) {
+    var fe = escFechados(), r26 = 0, r25 = 0, t26 = 0, t25 = 0, q26 = 0;
+    fe.forEach(function (i) { var a = escRec(2026, i), b = escRec(2025, i); r26 += a ? a.v : 0; q26 += a ? a.q : 0; r25 += b ? b.v : 0; t26 += escRecTrade(2026, i) || 0; t25 += escRecTrade(2025, i) || 0; });
+    var per = fe.length ? 'Jan-' + MES[fe[fe.length - 1]] : '';
+    var html = escCab() + '<div class="sec" style="margin-top:6px"><div><div class="sec-t">RECEITA ESCOLAR · AQUARIO</div><div class="sec-s">Preço pago pelos bilhetes de categoria escolar (CARD), por dia de utilização. Só meses fechados. Não há meta de receita.</div></div><span class="badge">' + per + '/26</span></div>';
+    html += '<div class="cli-kpis-ag">' + kpi('Receita ' + per + '/26', brlK(r26), 'bilhetes escolares', pill(varPct(r26, r25))) + kpi('Receita ' + per + '/25', brlK(r25), 'mesmo período do ano anterior') +
+      kpi('% da receita do Trade', pf(t26 ? r26 / t26 : null), 'em 2025: ' + pf(t25 ? r25 / t25 : null)) + kpi('Valor médio por bilhete', q26 ? brl(r26 / q26) : '-', 'receita ÷ ' + nf(q26) + ' bilhetes (CARD)') + '</div>';
+    html += '<div class="cc" style="margin-bottom:14px"><div class="cc-t">Receita escolar por mês</div><div class="cc-s">R$ · 2025 e 2026</div><div style="height:260px"><canvas id="tv2-esc-g1"></canvas></div></div>';
+    html += '<div class="cc" style="overflow-x:auto"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="cli-seg-btn" style="background:var(--navy);color:#fff;border-color:var(--navy)" id="tv2-esc-xls">⬇️ Excel</button></div><table class="cli-tbl"><thead><tr><th>Mês</th><th style="text-align:right">Receita 2026</th><th style="text-align:right">2025</th><th style="text-align:right">Δ %</th>' +
+      '<th style="text-align:right">% receita Trade 2026</th><th style="text-align:right">% receita Trade 2025</th><th style="text-align:right">Valor médio por bilhete 2026</th></tr></thead><tbody>';
+    var xl = [['Mês', 'Receita 2026 (R$)', 'Receita 2025 (R$)', 'Δ %', '% receita Trade 2026', '% receita Trade 2025', 'Valor médio por bilhete 2026 (R$)']];
+    var linhas = [{ n: 'Acumulado ' + per, a: r26, b: r25, ta: t26, tb: t25, q: q26, tot: true }];
+    fe.slice().reverse().forEach(function (i) { var a = escRec(2026, i), b = escRec(2025, i); linhas.push({ n: MES[i] + '/26', a: a ? a.v : null, b: b ? b.v : null, ta: escRecTrade(2026, i), tb: escRecTrade(2025, i), q: a ? a.q : 0 }); });
+    linhas.forEach(function (l) {
+      var s26 = l.ta && l.a != null ? l.a / l.ta : null, s25 = l.tb && l.b != null ? l.b / l.tb : null;
+      html += '<tr' + (l.tot ? ' style="font-weight:700;background:color-mix(in srgb,#E8A820 10%,var(--white))"' : '') + '><td>' + l.n + '</td><td style="text-align:right">' + (l.a == null ? '-' : brl0(l.a)) + '</td><td style="text-align:right">' + (l.b == null ? '-' : brl0(l.b)) + '</td><td style="text-align:right">' + pill(varPct(l.a, l.b)) + '</td>' +
+        '<td style="text-align:right">' + pf(s26) + '</td><td style="text-align:right">' + pf(s25) + '</td><td style="text-align:right">' + (l.q && l.a != null ? brl(l.a / l.q) : '-') + '</td></tr>';
+      xl.push([l.n, l.a == null ? '' : Math.round(l.a * 100) / 100, l.b == null ? '' : Math.round(l.b * 100) / 100, l.b ? Math.round((l.a / l.b - 1) * 1000) / 10 : '', s26 == null ? '' : Math.round(s26 * 1000) / 10, s25 == null ? '' : Math.round(s25 * 1000) / 10, l.q && l.a != null ? Math.round(l.a / l.q * 100) / 100 : '']);
+    });
+    html += '</tbody></table></div>' + aviso('ℹ️ <strong>% da receita do Trade</strong> usa a receita do Trade da planilha (a mesma do resto do Dash). Receita escolar = preço pago dos bilhetes escolares no CARD.');
+    box.innerHTML = html;
+    var m = fe.map(function (i) { return MES[i]; });
+    grafico('tv2-esc-g1', { type: 'bar', data: { labels: m, datasets: [
+      { label: '2025', data: fe.map(function (i) { var b = escRec(2025, i); return b ? b.v : null; }), backgroundColor: '#B8C4CC', borderRadius: 3 },
+      { label: '2026', data: fe.map(function (i) { var a = escRec(2026, i); return a ? a.v : null; }), backgroundColor: '#E8A820', borderRadius: 3 }] },
+      options: { scales: eixos({ y: { beginAtZero: true, grid: { color: grade().grid }, ticks: { color: grade().txt, font: { size: 10 }, callback: function (v) { return 'R$ ' + nf(v / 1000) + ' mil'; } } } }) } });
+    el('tv2-esc-xls').onclick = function () { if (typeof XLSX === 'undefined') return; var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(xl), 'Receita escolar'); XLSX.writeFile(wb, 'escolas_trade_receita.xlsx'); };
+  }
+  // ---- Escolas atendidas (listagem)
+  function escVLista(box) {
+    var L = DADOS.escLista;
+    if (!L) { box.innerHTML = escCab() + '<div class="cc" style="text-align:center;color:var(--muted);font-size:12px">Carregando a listagem…</div>'; return; }
+    var busca = chave(escEstado.busca);
+    var base = L.escolas.filter(function (e) { return escEstado.tipo === 'todas' || e.pagante; });
+    var ls = base.filter(function (e) { return !busca || chave(e.escola).indexOf(busca) >= 0 || e.agencias.some(function (a) { return chave(a).indexOf(busca) >= 0; }); });
+    ls = ls.slice().sort(function (a, b) { return escEstado.ord === 'ultima' ? (a.ultima < b.ultima ? 1 : -1) : escEstado.ord === 'ingr' ? b.ingressos - a.ingressos : (b.visitas - a.visitas) || (a.escola < b.escola ? -1 : 1); });
+    var tv = ls.reduce(function (s, e) { return s + e.visitas; }, 0), ti = ls.reduce(function (s, e) { return s + e.ingressos; }, 0);
+    var html = escCab() + '<div class="sec" style="margin-top:6px"><div><div class="sec-t">ESCOLAS QUE JÁ VISITARAM O AQUARIO</div><div class="sec-s">Da planilha de agendamento de visitas escolares, aba Base de Dados (2025 e 2026), visitas realizadas até ' + dataBR(L.ate) + '.</div></div><span class="badge">' + nf(ls.length) + ' escolas</span></div>';
+    html += '<div class="cli-kpis-ag">' + kpi('Escolas', nf(ls.length), escEstado.tipo === 'todas' ? 'todos os tipos de visita' : 'visitas Avulsas e Pedagógicas (Trade e Escola)') + kpi('Visitas', nf(tv), 'dias distintos de visita por escola') + kpi('Ingressos concedidos', nf(ti), 'alunos e professores') + '</div>';
+    html += '<div class="cc" style="padding:12px 14px;margin-bottom:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end">' +
+      controle('Buscar', '<input id="tv2-esc-busca" class="cli-select" style="background-image:none;padding-right:11px;min-width:220px" placeholder="escola ou agência" value="' + esc(escEstado.busca) + '">') +
+      controle('Tipo de visita', seg('tv2-esc-tipo', [['pag', 'Avulsas e Pedagógicas'], ['todas', 'Todas']], escEstado.tipo, function (v) { escEstado.tipo = v; renderEsc(); })) +
+      controle('Ordenar por', '<select class="cli-select" id="tv2-esc-ord">' + [['visitas', 'Mais visitas'], ['ingr', 'Mais ingressos'], ['ultima', 'Visita mais recente']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === escEstado.ord ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>') +
+      '<button class="cli-seg-btn" style="background:var(--navy);color:#fff;border-color:var(--navy);margin-left:auto;min-height:32px;padding:6px 14px" id="tv2-esc-xls">⬇️ Excel</button></div>';
+    html += '<div class="cc" style="overflow-x:auto"><table class="cli-tbl"><thead><tr><th>Escola</th><th>Tipos de visita</th><th>Agências</th><th style="text-align:right">Visitas</th><th style="text-align:right">Ingressos</th><th>Primeira visita</th><th>Última visita</th></tr></thead><tbody>' +
+      (ls.length ? ls.slice(0, 300) : [null]).map(function (e) {
+        if (!e) return '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px">Nenhuma escola para este filtro.</td></tr>';
+        return '<tr><td><strong>' + esc(e.escola) + '</strong></td><td style="font-size:11px">' + esc(e.tipos.join(' · ')) + '</td><td style="font-size:11px;color:var(--muted)">' + (e.agencias.length ? esc(e.agencias.slice(0, 2).join(' · ')) + (e.agencias.length > 2 ? ' +' + (e.agencias.length - 2) : '') : '-') + '</td>' +
+          '<td style="text-align:right"><strong>' + nf(e.visitas) + '</strong></td><td style="text-align:right">' + nf(e.ingressos) + '</td><td style="white-space:nowrap">' + dataBR(e.primeira) + '</td><td style="white-space:nowrap">' + dataBR(e.ultima) + '</td></tr>';
+      }).join('') + '</tbody></table>' + (ls.length > 300 ? '<div class="cc-s" style="margin-top:6px">Mostrando 300 de ' + nf(ls.length) + '. O Excel traz todas.</div>' : '') + '</div>';
+    html += aviso('ℹ️ <strong>Como ler:</strong> retrato da planilha na data de geração (' + dataBR(String(L.geradoEm).slice(0, 10)) + '), com visitas realizadas até ' + dataBR(L.ate) + '; novembro entra quando a base for atualizada. ' +
+      'Visita = dia distinto da escola; ingressos = total concedido na base. Sem telefone, e-mail ou responsável. A mesma escola com grafias diferentes na planilha pode aparecer mais de uma vez. O preenchimento por horário das abas mensais não é usado.');
+    box.innerHTML = html;
+    var t;
+    el('tv2-esc-busca').oninput = function () { clearTimeout(t); var v = this.value; t = setTimeout(function () { escEstado.busca = v; renderEsc(); var b = el('tv2-esc-busca'); b.focus(); b.setSelectionRange(v.length, v.length); }, 300); };
+    el('tv2-esc-ord').onchange = function () { escEstado.ord = this.value; renderEsc(); };
+    el('tv2-esc-xls').onclick = function () {
+      if (typeof XLSX === 'undefined') return;
+      var rows = [['Escola', 'Tipos de visita', 'Agências', 'Visitas', 'Horários (linhas)', 'Ingressos', 'Primeira visita', 'Última visita']];
+      ls.forEach(function (e) { rows.push([e.escola, e.tipos.join(' | '), e.agencias.join(' | '), e.visitas, e.horarios, e.ingressos, dataBR(e.primeira), dataBR(e.ultima)]); });
+      var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'Escolas'); XLSX.writeFile(wb, 'escolas_que_visitaram_o_aquario.xlsx');
+    };
+  }
+  // os blocos escolares que ficavam no Mes e no Acumulado agora vivem na aba Escolas - Trade
+  function ocultarEscolarAntigo() {
+    ['ea_aqua_esc_titulo', 'tx_aqua_rec_t', 'ea_bio_esc_titulo', 'tx_bio_rec_t'].forEach(function (id) {
+      var e = el(id), s = e && e.closest('.ea-sect');
+      if (s && s.style.display !== 'none') s.style.display = 'none';
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#pg-acum .sec-t'), function (t) {
+      if (/ESCOLAR: Hist/.test(t.textContent)) {
+        var sec = t.closest('.sec'), lay = sec && sec.nextElementSibling;
+        if (sec && sec.style.display !== 'none') sec.style.display = 'none';
+        if (lay && /ae-hist-layout/.test(lay.className) && lay.style.display !== 'none') lay.style.display = 'none';
+      }
+    });
+    var k = el('ac_aqua_appai');
+    if (k && /Escolas:/.test(k.textContent)) k.textContent = k.textContent.replace(/\s*[^\sA-Za-z0-9:.]{1,3}\s*Escolas:\s*[\d.]+/, '');
+  }
+  ocultarEscolarAntigo();
+  new MutationObserver(function () { ocultarEscolarAntigo(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+
   // ================================================================ páginas e navegação
   var PAGINAS = [
-    ['obz', '🎯 OBZ', '🎯 OBZ', 'OBZ · TRADE E ESCOLAR', 'Realizado x meta OBZ, comparativos e quanto falta para a meta do mês'],
+    ['obz', '🎯 OBZ', '🎯 OBZ', 'OBZ · TRADE', 'Realizado x meta OBZ, comparativos e quanto falta para a meta do mês'],
     ['ind', '🏞️ Indicadores Parques', '🏞️ Indic.', 'INDICADORES PARQUES', 'B2B x B2C, tipo de dia, eventos e antecedência de compra'],
     ['ori', '🌎 Origem', '🌎 Origem', 'ORIGEM DOS VISITANTES', 'Share e antecedência por país e feriados dos mercados principais'],
     ['op', '💡 Oportunidades', '💡 Oport.', 'OPORTUNIDADES', 'Agências que já compraram e estão paradas há mais de 6 meses'],
     ['canc', '🚫 Cancelamento', '🚫 Cancel.', 'CANCELAMENTO E NO-SHOW · TRADE', '% de bilhetes Trade cancelados e não utilizados, por mês, agência e clima'],
     ['tres', '⛵ Três Pescadores', '⛵ 3P', 'TRÊS PESCADORES · B2B E B2C', 'Visitação do parque de Aparecida separada em Trade (B2B) e demais canais (B2C)'],
+    ['esc', '🎒 Escolas - Trade', '🎒 Escolas', 'ESCOLAS · TRADE', 'Bilhetes de categoria Escolar do AquaRio: meta, receita, share e escolas atendidas'],
     ['cup', '🎟️ Cupons', '🎟️ Cupons', 'CUPONS DE DESCONTO · AQUARIO', 'Todos os cupons usados no AquaRio, com os do Trade (BUSER e DUOGOURMET) em destaque']
   ];
   window.__tv2CancMes = function (v) { cancEstado.mes = v; renderCanc(); };
-  var RENDER = { obz: renderOBZ, ind: renderInd, ori: renderOri, op: renderOp, canc: renderCanc, tres: renderTres, cup: renderCup };
+  var RENDER = { obz: renderOBZ, ind: renderInd, ori: renderOri, op: renderOp, canc: renderCanc, tres: renderTres, cup: renderCup, esc: renderEsc };
   function filtros(id) {
     if (id === 'obz') return controle('Parque do gráfico', seg('tv2-obz-k', [['t', 'AquaRio + Paineiras'], ['a', 'AquaRio'], ['p', 'Paineiras']], obzEstado.k, function (v) { obzEstado.k = v; renderOBZ(); }));
     if (id === 'ind') return controle('Parque', seg('tv2-ind-k', [['t', 'Os dois'], ['a', 'AquaRio'], ['p', 'Paineiras']], indEstado.k, function (v) { indEstado.k = v; renderInd(); })) +
@@ -2221,7 +2401,7 @@
   // e cada item do submenu clica no botão original: nav(), initCharts e o resto do script não mudam.
   (function () {
     var SECOES = [
-      ['res', 'Resultado', [['mar', '📅 Mês'], ['acum', '📊 Acumulado'], ['obz', '🎯 OBZ'], ['hist', '📈 Histórico']]],
+      ['res', 'Resultado', [['mar', '📅 Mês'], ['acum', '📊 Acumulado'], ['obz', '🎯 OBZ'], ['esc', '🎒 Escolas - Trade'], ['hist', '📈 Histórico']]],
       ['cli', 'Clientes', [['cli', '🏆 Top Clientes'], ['op', '💡 Oportunidades'], ['canc', '🚫 Cancelamento']]],
       ['mer', 'Mercado', [['share', '🔄 Share Trade'], ['imm', '🗻 Intel. Mercado'], ['ori', '🌎 Origem'], ['cup', '🎟️ Cupons']]],
       ['par', 'Parques', [['ind', '🏞️ Indicadores Parques'], ['tres', '⛵ Três Pescadores']]]
