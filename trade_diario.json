@@ -1,10 +1,12 @@
 {
  "versao": 1,
- "gerado_em": "2026-11-30T19:48:31Z",
+ "gerado_em": "2026-12-01T03:14:04Z",
  "mes": "2026-11",
  "ate": 29,
- "limite": 29,
- "dias_faltando": [],
+ "limite": 30,
+ "dias_faltando": [
+  30
+ ],
  "dias_sem_visitacao": [],
  "protegidos": [],
  "aba_diario": "Diário Nov26",
