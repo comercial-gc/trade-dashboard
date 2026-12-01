@@ -494,11 +494,27 @@
     "parque": 76208,
     "appai": 1431,
     "escolas": 2666,
+    "parcial": false
+   },
+   "Paineiras": {
+    "trade": 75102,
+    "parque": 113993,
+    "appai": null,
+    "escolas": null,
+    "parcial": false
+   }
+  },
+  "2026-12": {
+   "AquaRio": {
+    "trade": 0,
+    "parque": 0,
+    "appai": 0,
+    "escolas": 0,
     "parcial": true
    },
    "Paineiras": {
-    "trade": 75034,
-    "parque": 113993,
+    "trade": 0,
+    "parque": 0,
     "appai": null,
     "escolas": null,
     "parcial": true
