@@ -1,3 +1,31 @@
+/* 01/12/2026 (Paulo: "o menu do mes vigente so deve aparecer por padrao no dia 02, trabalhamos com visao D-1").
+   O Apps Script gera o index.html com mesAtualIdx = mes do calendario. No dia 1 o ultimo dado e o do ultimo dia do mes
+   anterior, entao o mes vigente passa a ser o mes de ONTEM: o Dash abre nele (por padrao) e o mes novo, ainda sem
+   resultado, so aparece no seletor a partir do dia 2. Mes de ontem com todos os dias lidos = mes fechado.
+   Mesmo bloco no comeco de trade_patch.js, trade_v2.js e trade_frescor.js (ordem de carga nao garantida). */
+(function () {
+  if (window.__tvMesD1) return;
+  window.__tvMesD1 = true;
+  try {
+    if (typeof D === 'undefined' || !D.meses || !D.meses.length) return;
+    var h = new Date(), o = new Date(h.getFullYear(), h.getMonth(), h.getDate() - 1), cal = Number(D.mesAtualIdx), alvo = -1;
+    D.meses.forEach(function (m, i) { if (m.mesIdx === o.getMonth() && String(m.label || '').slice(-4) === String(o.getFullYear())) alvo = i; });
+    if (alvo < 0 || alvo === cal) return;
+    window.__tvMesCalendario = cal;
+    D.mesAtualIdx = alvo;
+    var m = D.meses[alvo];
+    if (m.diasMes && m.diaAtual >= m.diasMes) { m.isFechado = true; if (D.mesAtual && D.mesAtual.label === m.label) D.mesAtual.isFechado = true; }
+    var pop = window.populateSelectors;
+    if (typeof pop === 'function') window.populateSelectors = function () {
+      var r = pop.apply(this, arguments);
+      ['mesSeletor', 'mobMesSel'].forEach(function (id) {
+        var s = document.getElementById(id);
+        if (s) Array.prototype.slice.call(s.options).forEach(function (op) { if (Number(op.value) === cal) s.removeChild(op); });
+      });
+      return r;
+    };
+  } catch (e) { if (window.console) console.warn('trade mes D-1', e); }
+})();
 /* 13/10/2026 (Paulo: "Top Clientes muito inconsistente"). Três correções na aba Top Clientes,
    aplicadas antes da correção de parcial x parcial mais abaixo:
 

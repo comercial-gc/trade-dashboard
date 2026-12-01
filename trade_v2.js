@@ -1,3 +1,31 @@
+/* 01/12/2026 (Paulo: "o menu do mes vigente so deve aparecer por padrao no dia 02, trabalhamos com visao D-1").
+   O Apps Script gera o index.html com mesAtualIdx = mes do calendario. No dia 1 o ultimo dado e o do ultimo dia do mes
+   anterior, entao o mes vigente passa a ser o mes de ONTEM: o Dash abre nele (por padrao) e o mes novo, ainda sem
+   resultado, so aparece no seletor a partir do dia 2. Mes de ontem com todos os dias lidos = mes fechado.
+   Mesmo bloco no comeco de trade_patch.js, trade_v2.js e trade_frescor.js (ordem de carga nao garantida). */
+(function () {
+  if (window.__tvMesD1) return;
+  window.__tvMesD1 = true;
+  try {
+    if (typeof D === 'undefined' || !D.meses || !D.meses.length) return;
+    var h = new Date(), o = new Date(h.getFullYear(), h.getMonth(), h.getDate() - 1), cal = Number(D.mesAtualIdx), alvo = -1;
+    D.meses.forEach(function (m, i) { if (m.mesIdx === o.getMonth() && String(m.label || '').slice(-4) === String(o.getFullYear())) alvo = i; });
+    if (alvo < 0 || alvo === cal) return;
+    window.__tvMesCalendario = cal;
+    D.mesAtualIdx = alvo;
+    var m = D.meses[alvo];
+    if (m.diasMes && m.diaAtual >= m.diasMes) { m.isFechado = true; if (D.mesAtual && D.mesAtual.label === m.label) D.mesAtual.isFechado = true; }
+    var pop = window.populateSelectors;
+    if (typeof pop === 'function') window.populateSelectors = function () {
+      var r = pop.apply(this, arguments);
+      ['mesSeletor', 'mobMesSel'].forEach(function (id) {
+        var s = document.getElementById(id);
+        if (s) Array.prototype.slice.call(s.options).forEach(function (op) { if (Number(op.value) === cal) s.removeChild(op); });
+      });
+      return r;
+    };
+  } catch (e) { if (window.console) console.warn('trade mes D-1', e); }
+})();
 /* 26/10/2026 (e-mail "Demandas Dash Trade", Paula Bottino): abas novas do Trade Dashboard.
    Carregado pelo mesmo esquema do trade_patch.js (scripts/injetar_patch.py), então sobrevive ao
    rebuild do index.html pelo Apps Script e não mexe no script principal.
@@ -2375,5 +2403,91 @@
   // tema: redesenha a aba aberta (cores dos eixos)
   var temaOrig = window.toggleTheme;
   if (typeof temaOrig === 'function') window.toggleTheme = function () { var r = temaOrig.apply(this, arguments); if (window.__tv2Pagina) RENDER[window.__tv2Pagina](); return r; };
+  // ================================================================ SO MESES FECHADOS (01/12/2026, pedido do Paulo)
+  // Botao no topo: os graficos mensais de todas as abas passam a mostrar so ate o ultimo mes fechado (sem o mes vigente, que quase
+  // sempre esta parcial, nem os meses futuros). Pensado para o recorte das apresentacoes. Vale para o grafico que tem rotulos de
+  // mes (Jan, Nov/26, Dez*, "Nov,Paineiras"...): o mes entra ou sai de TODAS as series do grafico (inclusive o ano anterior no
+  // comparativo, para nao sobrar um mes sozinho). Numeros de cartoes e tabelas nao mudam.
+  var FECHADO = { on: false };
+  var MES_ABR = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  var RX_MES = /^(jan(?:eiro)?|fev(?:ereiro)?|mar(?:ço|co)?|abr(?:il)?|mai(?:o)?|jun(?:ho)?|jul(?:ho)?|ago(?:sto)?|set(?:embro)?|out(?:ubro)?|nov(?:embro)?|dez(?:embro)?)\.?(?:[\/ ]?'?(\d{4}|\d{2}))?\*?(?:\s*[,·\-].*)?$/i;
+  function mesDoRotulo(l) {
+    var m = RX_MES.exec(String(l == null ? '' : l).replace(/\n/g, ' ').trim());
+    if (!m) return null;
+    var y = m[2] ? (m[2].length === 2 ? 2000 + Number(m[2]) : Number(m[2])) : 2026;
+    return y * 12 + MES_ABR.indexOf(m[1].toLowerCase().slice(0, 3));
+  }
+  // ultimo mes fechado de 2026 (0-11): maior mesIdx marcado como fechado
+  function ultimoFechado() {
+    var u = -1;
+    (D.meses || []).forEach(function (m) { if (m.isFechado && typeof m.mesIdx === 'number' && m.mesIdx > u) u = m.mesIdx; });
+    return u;
+  }
+  function mesmaCopia(d, ant) {
+    // os dados do grafico ainda sao os que o plugin gravou da ultima vez? (se o app trocou os dados, recaptura o original)
+    if (!ant || d.labels !== ant.labels || d.datasets.length !== ant.refs.length) return false;
+    return d.datasets.every(function (ds, i) { return ds.data === ant.refs[i]; });
+  }
+  var PLUGIN_FECHADO = {
+    id: 'tvFechado',
+    beforeUpdate: function (chart) {
+      var d = chart.config.data;
+      if (!d || !d.labels || !d.datasets) return;
+      if (!mesmaCopia(d, chart.$tvUlt)) {
+        var n = d.labels.length;
+        chart.$tvOrig = { labels: d.labels.slice(), ds: d.datasets.map(function (ds) {
+          var o = { data: (ds.data || []).slice() };
+          Object.keys(ds).forEach(function (k) { if (k !== 'data' && Array.isArray(ds[k]) && ds[k].length === n) o[k] = ds[k].slice(); });
+          return o;
+        }) };
+      }
+      var og = chart.$tvOrig, n0 = og.labels.length, limite = 2026 * 12 + ultimoFechado(), keep = null;
+      if (FECHADO.on && ultimoFechado() >= 0) {
+        var temMes = false;
+        keep = og.labels.map(function (l) { var m = mesDoRotulo(l); if (m != null) temMes = true; return m == null || m <= limite; });
+        if (!temMes || keep.every(Boolean)) keep = null;
+      }
+      var sel = function (arr) { return keep ? arr.filter(function (_, i) { return keep[i]; }) : arr.slice(); };
+      d.labels = sel(og.labels);
+      d.datasets.forEach(function (ds, i) {
+        var o = og.ds[i]; if (!o) return;
+        Object.keys(o).forEach(function (k) { ds[k] = sel(o[k]); });
+      });
+      chart.$tvUlt = { labels: d.labels, refs: d.datasets.map(function (ds) { return ds.data; }) };
+    }
+  };
+  if (typeof Chart !== 'undefined' && Chart.register) Chart.register(PLUGIN_FECHADO);
+  function rotuloFechado(mobile) {
+    var u = ultimoFechado();
+    return mobile ? 'Fechados' : (FECHADO.on && u >= 0 ? 'Só meses fechados (até ' + MES[u] + '/26)' : 'Só meses fechados');
+  }
+  function aplicarFechado() {
+    ['tv-fechado-d', 'tv-fechado-m'].forEach(function (id) {
+      var b = el(id); if (!b) return;
+      b.classList.toggle('on', FECHADO.on); b.setAttribute('aria-pressed', FECHADO.on ? 'true' : 'false');
+      b.textContent = rotuloFechado(id === 'tv-fechado-m');
+      b.title = FECHADO.on ? 'Gráficos mensais mostram só até o último mês fechado. Clique para voltar a mostrar o mês em andamento.'
+        : 'Clique para os gráficos mensais mostrarem só até o último mês fechado (sem o mês em andamento).';
+    });
+    Object.keys(Chart.instances || {}).forEach(function (k) { try { Chart.instances[k].update(); } catch (e) { } });
+  }
+  (function () {
+    var css = document.createElement('style');
+    css.textContent = '.tv-fechado{padding:4px 12px;border-radius:14px;font-size:10.5px;font-weight:700;cursor:pointer;border:1.5px solid rgba(255,255,255,.35);color:rgba(255,255,255,.85);background:transparent;white-space:nowrap;font-family:inherit}' +
+      '.tv-fechado:hover{border-color:#E8A820;color:#fff}.tv-fechado.on{background:#E8A820;border-color:#E8A820;color:#3b2a00}.tv-fechado.mob{font-size:9.5px;padding:4px 9px}' +
+      '@media print{.tv-fechado{display:none!important}}';
+    document.head.appendChild(css);
+    function criar(id, mob) {
+      var b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'tv-fechado' + (mob ? ' mob' : '');
+      b.onclick = function () { FECHADO.on = !FECHADO.on; aplicarFechado(); };
+      return b;
+    }
+    var sel = el('mesSeletor');
+    if (sel && sel.parentNode && !el('tv-fechado-d')) sel.parentNode.insertBefore(criar('tv-fechado-d', false), sel);
+    var tt = el('themeToggleMob');
+    if (tt && tt.parentNode && !el('tv-fechado-m')) tt.parentNode.insertBefore(criar('tv-fechado-m', true), tt);
+    aplicarFechado();
+  })();
+
   window.__tv2 = { render: RENDER, dados: DADOS, promessa: promessa, carteira: carteira };
 })();
