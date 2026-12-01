@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-01T12:12:40Z",
+ "gerado_em": "2026-12-01T12:47:48Z",
  "mes": "2026-11",
  "ate": 30,
  "limite": 30,
@@ -346,9 +346,9 @@
    "I": 9.0,
    "J": 104.0,
    "K": 28775.0,
-   "M": 1827.0,
+   "M": 1895.0,
    "O": 2855.0,
-   "S": 144181.0
+   "S": 150233.0
   }
  ],
  "top": {
@@ -385,14 +385,14 @@
     1638
    ],
    [
+    "GETYOURGUIDE DEUTSCHLAND GMBH",
+    0,
+    1652
+   ],
+   [
     "FERNANDO R FERNANDES TRANSPORTE LTDA",
     0,
     1645
-   ],
-   [
-    "GETYOURGUIDE DEUTSCHLAND GMBH",
-    0,
-    1608
    ],
    [
     "FERIAS RIO VIAGENS E TURISMO LTDA",
