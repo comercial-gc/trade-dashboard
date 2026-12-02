@@ -1285,7 +1285,7 @@
     }
     return 'vs ' + lbl + ' (' + nf(base[campo]) + '): ' + pill(varPct(atual[campo], base[campo]));
   }
-  var tresSubs = [['geral', '📊 Visão geral'], ['cli', '🏆 Clientes'], ['rec', '💰 Receita'], ['esc', '🎒 Escolar e produtos'], ['dia', '📅 Dias e origem']];
+  var tresSubs = [['geral', '📊 Visão geral'], ['cli', '🏆 Clientes'], ['rec', '💰 Receita'], ['balsa', '⛴️ Balsa e acessórios'], ['esc', '🎒 Escolar e produtos'], ['dia', '📅 Dias e origem']];
   function renderTres() {
     var pg = el('tv2-tres-corpo');
     if (!DADOS.t3p) { carregando('tv2-tres-corpo', 'trade_3p.json'); return; }
@@ -1300,6 +1300,7 @@
     pg.querySelectorAll('[data-sub]').forEach(function (b) { b.onclick = function () { tresEstado.sub = b.getAttribute('data-sub'); renderTres(); }; });
     var box = el('tv2-tres-sub'), m0 = tresEstado.mes, sub = tresEstado.sub;
     if (sub === 'geral') return renderTresGeral(box, T, M, todos, fechados, meses, m0);
+    if (sub === 'balsa') return renderTresBalsa(box, T, M, fechados, m0);
     if (!DADOS.t3pd) { carregando('tv2-tres-sub', 'trade_3p_detalhe.json'); return; }
     ({ cli: renderTresCli, rec: renderTresRec, esc: renderTresEsc, dia: renderTresDia })[sub](box, DADOS.t3pd, T, m0);
   }
@@ -1610,6 +1611,70 @@
       { label: 'Trade', data: ms.map(function (m) { return Math.round(R[m].trade); }), backgroundColor: ms.map(function (m, i) { return par[i] ? 'rgba(31,122,140,.45)' : COR_3P.b2b; }), stack: 's' }] },
       options: { scales: eixos({ x: { stacked: true, grid: { display: false }, ticks: { color: grade().txt, font: { size: 10 } } }, y: { stacked: true, beginAtZero: true, grid: { color: grade().grid }, ticks: { color: grade().txt, font: { size: 10 }, callback: function (v) { return 'R$ ' + nf(v / 1000) + ' mil'; } } } }),
         plugins: { tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + moeda(c.raw); } } } } } });
+  }
+
+  // ================================================================ 3P > BALSA E ACESSORIOS (02/12/2026, pedido do Paulo)
+  // trade_3p_balsa.json (CARD Robo\trade_3p_balsa.py): receita da BALSA e dos outros acessorios do bruto do 3P (base do Flux), por mes.
+  // O bruto so traz a linha BALSA a partir de jun/26 (2025 e jan-mai/26 nao tem), entao nao ha comparacao com o ano anterior.
+  DADOS.t3b = null;
+  getJSON('trade_3p_balsa.json', false).then(function (j) { DADOS.t3b = j; if (window.__tv2Pagina === 'tres' && tresEstado.sub === 'balsa') renderTres(); });
+  function b3Outros(x) { var o = x && x.outros || {}; return Object.keys(o).reduce(function (s, k) { return s + o[k][1]; }, 0); }
+  function renderTresBalsa(box, T, M, fechados, m0) {
+    var B = DADOS.t3b;
+    if (!B) { box.innerHTML = '<div class="cc" style="text-align:center;color:var(--muted);font-size:12px">Carregando a receita da balsa…</div>'; return; }
+    var BM = B.meses, ok = function (m) { return BM[m] && BM[m].balsa && BM[m].balsa.rs > 0 && M[m] && !M[m].parcial; };
+    var ms = Object.keys(BM).filter(ok).sort();
+    if (!ms.length) { box.innerHTML = aviso('Ainda não há mês fechado com receita de balsa no bruto do 3P.'); return; }
+    if (!ok(m0)) m0 = ms[ms.length - 1];
+    var X = BM[m0], pm = ok(mesAnt(m0)) ? BM[mesAnt(m0)] : null, bal = X.balsa, outros = b3Outros(X), tot = bal.rs + outros;
+    var cmpP = pm ? 'vs ' + mesLbl(mesAnt(m0)) + ' (' + moeda(pm.balsa.rs) + '): ' + pill(varPct(bal.rs, pm.balsa.rs)) : 'sem mês anterior com balsa para comparar';
+    var html = '<div class="sec" style="margin-top:6px"><div><div class="sec-t">BALSA E ACESSÓRIOS · ' + mesLbl(m0).toUpperCase() + ' · TRÊS PESCADORES</div>' +
+      '<div class="sec-s">Receita realizada da balsa e dos outros acessórios (bruto do 3P, base do Flux), por dia de utilização. O bruto só traz a balsa a partir de jun/26: não há comparação com 2025.</div></div><span class="badge">Aparecida</span></div>';
+    html += '<div class="cli-kpis-ag">' + kpi('Receita da balsa', moeda(bal.rs), cmpP, null, COR_3P.b2c) +
+      kpi('Bilhetes com balsa', nf(bal.q), pf(X.acesso.q ? bal.q / X.acesso.q : null) + ' dos ' + nf(X.acesso.q) + ' visitantes de acesso') +
+      kpi('Receita por bilhete com balsa', bal.q ? moeda2(bal.rs / bal.q) : '-', 'receita da balsa ÷ bilhetes com balsa') +
+      kpi('Balsa na receita do parque', pf(bal.rs + X.acesso.rs ? bal.rs / (bal.rs + X.acesso.rs) : null), 'acesso ' + moeda(X.acesso.rs) + ' + balsa ' + moeda(bal.rs)) +
+      kpi('Total de acessórios', moeda(tot), outros ? 'balsa + churros e pipoca (' + moeda(outros) + ')' : 'só balsa: sem churros e pipoca no bruto deste mês') + '</div>';
+    var ac = ms.filter(function (m) { return m <= m0; }), aB = 0, aO = 0, aA = 0;
+    ac.forEach(function (m) { aB += BM[m].balsa.rs; aO += b3Outros(BM[m]); aA += BM[m].acesso.rs; });
+    html += '<div class="sec" style="margin-top:18px"><div><div class="sec-t">ACUMULADO ' + mesLbl(ac[0]).toUpperCase() + ' A ' + mesLbl(m0).toUpperCase() + '</div><div class="sec-s">Meses fechados com receita de balsa no bruto</div></div></div>';
+    html += '<div class="cli-kpis-ag">' + kpi('Receita da balsa', moeda(aB), ac.length + ' meses') + kpi('Churros e pipoca', moeda(aO), 'registrados só de jun a set/26') + kpi('Total de acessórios', moeda(aB + aO), 'balsa + churros e pipoca') +
+      kpi('Balsa na receita do parque', pf(aB + aA ? aB / (aB + aA) : null), 'acesso ' + moeda(aA)) + '</div>';
+    html += '<div class="row2"><div class="cc"><div class="cc-h"><div class="cc-t">Receita de acessórios por mês</div><div class="cc-s">R$ · balsa, churros e pipoca</div></div><div style="height:280px"><canvas id="tv2-c-3pb-1"></canvas></div></div>' +
+      '<div class="cc"><div class="cc-h"><div class="cc-t">Balsa por dia · ' + mesLbl(m0) + '</div><div class="cc-s">R$ por dia de utilização</div></div><div style="height:280px"><canvas id="tv2-c-3pb-2"></canvas></div></div></div>';
+    var prod = Object.keys(bal.produtos).map(function (k) { return [k, bal.produtos[k][0], bal.produtos[k][1]]; }).sort(function (a, b) { return b[2] - a[2]; });
+    var can = Object.keys(bal.canal).map(function (k) { return [k, bal.canal[k][0], bal.canal[k][1]]; }).sort(function (a, b) { return b[2] - a[2]; });
+    html += '<div class="row2" style="margin-top:14px"><div class="cc" style="overflow-x:auto"><div class="cc-h"><div class="cc-t">Balsa por bilhete · ' + mesLbl(m0) + '</div><div class="cc-s">Bilhete de acesso que traz a balsa</div></div><table class="cli-tbl"><thead><tr><th>Bilhete</th><th style="text-align:right">Receita da balsa</th><th style="text-align:right">%</th></tr></thead><tbody>' +
+      prod.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td style="text-align:right">' + moeda(x[2]) + '</td><td style="text-align:right">' + pf(bal.rs ? x[2] / bal.rs : null) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+      '<div class="cc" style="overflow-x:auto"><div class="cc-h"><div class="cc-t">Balsa por canal · ' + mesLbl(m0) + '</div><div class="cc-s">Trade = agência ou Portal de Agentes · Cross = vendas por Tick</div></div><table class="cli-tbl"><thead><tr><th>Canal</th><th style="text-align:right">Receita da balsa</th><th style="text-align:right">%</th></tr></thead><tbody>' +
+      can.map(function (x) { return '<tr><td>' + esc(x[0].charAt(0) + x[0].slice(1).toLowerCase()) + '</td><td style="text-align:right">' + moeda(x[2]) + '</td><td style="text-align:right">' + pf(bal.rs ? x[2] / bal.rs : null) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+    var linhas = ms.slice().reverse().map(function (m) {
+      var x = BM[m], b = x.balsa, ant = ok(mesAnt(m)) ? BM[mesAnt(m)] : null, tr = b.canal.TRADE ? b.canal.TRADE[1] : 0, ch = x.outros.CHURROS ? x.outros.CHURROS[1] : 0, pi = x.outros.PIPOCA ? x.outros.PIPOCA[1] : 0;
+      return { m: m, rs: b.rs, d: ant ? varPct(b.rs, ant.balsa.rs) : null, q: b.q, pv: x.acesso.q ? b.q / x.acesso.q : null, tk: b.q ? b.rs / b.q : null, sh: b.rs + x.acesso.rs ? b.rs / (b.rs + x.acesso.rs) : null, tr: tr, ch: ch, pi: pi, tot: b.rs + b3Outros(x) };
+    });
+    html += '<div class="cc" style="margin:14px 0;overflow-x:auto"><div class="cc-h" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><div class="cc-t">Detalhe mensal</div><div class="cc-s">Meses fechados com receita de balsa no bruto</div></div>' +
+      '<button class="cli-seg-btn" style="background:var(--navy);color:#fff;border-color:var(--navy)" id="tv2-3pb-xls">⬇️ Excel</button></div><table class="cli-tbl"><thead><tr><th>Mês</th><th style="text-align:right">Receita da balsa</th><th style="text-align:right">vs mês anterior</th><th style="text-align:right">Bilhetes com balsa</th>' +
+      '<th style="text-align:right">% dos visitantes</th><th style="text-align:right">Receita por bilhete</th><th style="text-align:right">Balsa na receita do parque</th><th style="text-align:right">Balsa via Trade</th><th style="text-align:right">Churros</th><th style="text-align:right">Pipoca</th><th style="text-align:right">Total acessórios</th></tr></thead><tbody>' +
+      linhas.map(function (l) { return '<tr><td><strong>' + mesLbl(l.m) + '</strong></td><td style="text-align:right"><strong>' + moeda(l.rs) + '</strong></td><td style="text-align:right">' + (l.d == null ? '-' : pill(l.d)) + '</td><td style="text-align:right">' + nf(l.q) + '</td><td style="text-align:right">' + pf(l.pv) + '</td><td style="text-align:right">' + moeda2(l.tk) + '</td><td style="text-align:right">' + pf(l.sh) + '</td><td style="text-align:right">' + moeda(l.tr) + '</td><td style="text-align:right">' + (l.ch ? moeda(l.ch) : '-') + '</td><td style="text-align:right">' + (l.pi ? moeda(l.pi) : '-') + '</td><td style="text-align:right"><strong>' + moeda(l.tot) + '</strong></td></tr>'; }).join('') + '</tbody></table></div>';
+    html += aviso('ℹ️ <strong>Como ler:</strong> a receita é o valor realizado do bruto do 3P (base do Flux), por dia de utilização. <strong>Bilhetes com balsa</strong> = bilhetes de acesso cujo nome traz Balsa (a linha BALSA do Flux vem sem quantidade). O bruto só traz a balsa a partir de jun/26 e churros e pipoca só de jun a set/26, por isso não há comparação com 2025 nem acumulado do ano inteiro. ' +
+      'O mês em andamento fica de fora até fechar. Fonte: bruto do 3P no Drive, lido em ' + dataBR(B.geradoEm) + '.');
+    box.innerHTML = html;
+    var lbl = ms.map(mesLbl);
+    grafico('tv2-c-3pb-1', { type: 'bar', data: { labels: lbl, datasets: [
+      { label: 'Balsa', data: ms.map(function (m) { return Math.round(BM[m].balsa.rs); }), backgroundColor: COR_3P.b2b, stack: 's' },
+      { label: 'Churros', data: ms.map(function (m) { var v = BM[m].outros.CHURROS; return v ? Math.round(v[1]) : 0; }), backgroundColor: '#E8A820', stack: 's' },
+      { label: 'Pipoca', data: ms.map(function (m) { var v = BM[m].outros.PIPOCA; return v ? Math.round(v[1]) : 0; }), backgroundColor: '#C0392B', stack: 's' }] },
+      options: { scales: eixos({ x: { stacked: true, grid: { display: false }, ticks: { color: grade().txt, font: { size: 10 } } }, y: { stacked: true, beginAtZero: true, grid: { color: grade().grid }, ticks: { color: grade().txt, font: { size: 10 }, callback: function (v) { return 'R$ ' + nf(v / 1000) + ' mil'; } } } }),
+        plugins: { tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + moeda(c.raw); } } } } } });
+    var dk = Object.keys(bal.dias).sort();
+    grafico('tv2-c-3pb-2', { type: 'bar', data: { labels: dk.map(function (d) { return d.slice(8); }), datasets: [{ label: 'Receita da balsa', data: dk.map(function (d) { return Math.round(bal.dias[d][1]); }), backgroundColor: COR_3P.b2b, borderRadius: 3 }] },
+      options: { scales: eixos(), plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return moeda(c.raw) + ' · ' + nf(bal.dias[dk[c.dataIndex]][0]) + ' linhas de balsa'; } } } } } });
+    el('tv2-3pb-xls').onclick = function () {
+      if (typeof XLSX === 'undefined') return;
+      var rows = [['Mês', 'Receita da balsa (R$)', 'Δ vs mês anterior (%)', 'Bilhetes com balsa', '% dos visitantes de acesso', 'Receita por bilhete (R$)', 'Balsa na receita do parque (%)', 'Balsa via Trade (R$)', 'Churros (R$)', 'Pipoca (R$)', 'Total de acessórios (R$)']];
+      linhas.slice().reverse().forEach(function (l) { rows.push([mesLbl(l.m), Math.round(l.rs * 100) / 100, l.d == null ? '' : Math.round(l.d * 1000) / 10, l.q, l.pv == null ? '' : Math.round(l.pv * 1000) / 10, l.tk == null ? '' : Math.round(l.tk * 100) / 100, l.sh == null ? '' : Math.round(l.sh * 1000) / 10, Math.round(l.tr * 100) / 100, l.ch, l.pi, Math.round(l.tot * 100) / 100]); });
+      var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'Balsa e acessórios'); XLSX.writeFile(wb, 'tres_pescadores_balsa_acessorios.xlsx');
+    };
   }
 
   // ================================================================ 3P > ESCOLAR E PRODUTOS
