@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-02T13:29:05Z",
+ "gerado_em": "2026-12-02T13:47:27Z",
  "mes": "2026-12",
  "ate": 1,
  "limite": 1,
@@ -22,11 +22,11 @@
  "diario": [
   {
    "dia": 1,
-   "C": 414.0,
+   "C": 327.0,
    "E": 2395.0,
    "I": 8.0,
    "J": 58.0,
-   "K": 36108.5,
+   "K": 27116.5,
    "M": 2236.0,
    "O": 2673.0,
    "S": 178647.5
@@ -371,6 +371,11 @@
     6
    ],
    [
+    "MARKTOUR",
+    6,
+    0
+   ],
+   [
     "MILENA PAULA BARBOSA DA SILVA",
     0,
     6
@@ -702,7 +707,7 @@
   "P01": "PAI_DEZ_2026_provisorio.csv"
  },
  "avisos": [],
- "fonteTrade": "regra antiga do bruto",
+ "fonteTrade": "regra espelho (regra da Bia: bruto do Drive + CARD)",
  "outros": [
   {
    "mes": "2026-10",
