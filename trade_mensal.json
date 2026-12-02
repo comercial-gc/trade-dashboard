@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "fonte": "Dash do Trade (planilha TRADE, validada com Bia/Nikolas)",
- "dataRef": "01/12/2026",
+ "dataRef": "02/12/2026",
  "meses": {
   "2025-01": {
    "AquaRio": {
@@ -506,15 +506,15 @@
   },
   "2026-12": {
    "AquaRio": {
-    "trade": 0,
-    "parque": 0,
-    "appai": 0,
-    "escolas": 0,
+    "trade": 327,
+    "parque": 2395,
+    "appai": 8,
+    "escolas": 58,
     "parcial": true
    },
    "Paineiras": {
-    "trade": 0,
-    "parque": 0,
+    "trade": 2236,
+    "parque": 2673,
     "appai": null,
     "escolas": null,
     "parcial": true
