@@ -1,12 +1,10 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-04T12:12:17Z",
+ "gerado_em": "2026-12-04T12:47:26Z",
  "mes": "2026-12",
- "ate": 2,
+ "ate": 3,
  "limite": 3,
- "dias_faltando": [
-  3
- ],
+ "dias_faltando": [],
  "dias_sem_visitacao": [],
  "protegidos": [],
  "aba_diario": "Diário Dez26",
@@ -43,30 +41,46 @@
    "M": 2976.0,
    "O": 4232.0,
    "S": 241384.5
+  },
+  {
+   "dia": 3,
+   "C": 763.0,
+   "E": 3621.0,
+   "I": 11.0,
+   "J": 129.0,
+   "K": 64151.5,
+   "M": 1246.0,
+   "O": 1759.0,
+   "S": 98368.0
   }
  ],
  "top": {
-  "subtitulo": "AquaRio · Paineiras Corcovado | Dez/2026 (01 a 02/12)",
+  "subtitulo": "AquaRio · Paineiras Corcovado | Dez/2026 (01 a 03/12)",
   "linhas": [
    [
     "ETOURSBRAZIL DMC OPERADORA DE TURISMO LTDA",
     0,
-    383
+    493
    ],
    [
     "C2 RIO VIAGENS E TURISMO S.A.",
-    39,
-    200
+    81,
+    285
+   ],
+   [
+    "ONERIO PASS INGRESSOS E ACESSOS",
+    285,
+    0
+   ],
+   [
+    "BRASIL SHOW TURISMO LTDA",
+    0,
+    241
    ],
    [
     "RLBM TRANSPORTES E TURISMO LTDA",
     0,
     216
-   ],
-   [
-    "BRASIL SHOW TURISMO LTDA",
-    0,
-    202
    ],
    [
     "ISATA TURISMO LTDA",
@@ -76,17 +90,27 @@
    [
     "MIGUEL LEONARDO PEPE QUERALES",
     0,
-    141
+    177
    ],
    [
     "BRAZIL OFFICIAL DMC TOURS AND EVENTS LTDA-ME",
     0,
-    130
+    168
+   ],
+   [
+    "JEEP TUOR / SOBRE TERRA",
+    0,
+    155
+   ],
+   [
+    "HYD BRAZILIAN TOURS / IN BUZIOS",
+    0,
+    148
    ],
    [
     "FERNANDO R FERNANDES TRANSPORTE LTDA",
     0,
-    126
+    137
    ],
    [
     "BEATRIZ TIMOTEO BRAZ",
@@ -94,24 +118,14 @@
     108
    ],
    [
-    "HYD BRAZILIAN TOURS / IN BUZIOS",
-    0,
-    107
-   ],
-   [
-    "ONERIO PASS INGRESSOS E ACESSOS",
-    105,
-    0
-   ],
-   [
-    "JEEP TUOR / SOBRE TERRA",
-    0,
-    103
-   ],
-   [
     "CARIOCA TROPICAL TURISMO LTDA",
     0,
-    91
+    96
+   ],
+   [
+    "HEADOUT EXPERIENCES",
+    0,
+    92
    ],
    [
     "RIO CIDADE SERVICE TUR TRANSPORTES TURISTICOS LTDA",
@@ -119,24 +133,49 @@
     91
    ],
    [
+    "FERIAS RIO VIAGENS E TURISMO LTDA",
+    0,
+    89
+   ],
+   [
+    "WTT",
+    0,
+    88
+   ],
+   [
+    "WESLEY EMANUEL SANTOS ALVES DA SILVA",
+    0,
+    87
+   ],
+   [
     "DOUGLAS PIENTZNAUER DE MORAES",
     0,
     85
    ],
    [
-    "HEADOUT EXPERIENCES",
+    "PEPE RIO TOURS LTDA",
     0,
-    74
+    77
    ],
    [
-    "FERIAS RIO VIAGENS E TURISMO LTDA",
-    0,
-    71
+    "GIULIA VALENTINI",
+    3,
+    70
    ],
    [
-    "WESLEY EMANUEL SANTOS ALVES DA SILVA",
+    "HIGH CLASS TAXI AEREO LTDA",
+    64,
+    1
+   ],
+   [
+    "MARKTOUR",
+    41,
+    24
+   ],
+   [
+    "SMART RIO",
     0,
-    64
+    63
    ],
    [
     "ANDREWS MARQUES DE SOUZA",
@@ -144,7 +183,12 @@
     61
    ],
    [
-    "WTT",
+    "RIO SUNNY TOURS TURISMO LTDA",
+    0,
+    61
+   ],
+   [
+    "RUHM TURISMO",
     0,
     59
    ],
@@ -159,14 +203,24 @@
     56
    ],
    [
-    "GIULIA VALENTINI",
+    "GUSTAVO ELIAS ANDOLPHI LIZCANO",
     0,
-    51
+    55
    ],
    [
-    "SMART RIO",
+    "CLEBER SANTOS",
     0,
-    50
+    54
+   ],
+   [
+    "VICTOR HUGO VALERIANO",
+    0,
+    54
+   ],
+   [
+    "EL SHERPA TURISMO LTDA",
+    2,
+    49
    ],
    [
     "WALLACE DIAS MEDEIROS",
@@ -174,14 +228,34 @@
     50
    ],
    [
-    "CLEBER SANTOS",
+    "ERIKA SOUSA DE SA",
     0,
-    44
+    49
    ],
    [
-    "MARKTOUR",
-    26,
-    16
+    "BRAZIL EXPEDITION PASSEIOS TURISTICOS LTDA",
+    0,
+    48
+   ],
+   [
+    "BRAZIL CONNECTION TURISMO RECEPTIVO LTDA",
+    0,
+    47
+   ],
+   [
+    "J. G. JORGE TURISMO",
+    0,
+    46
+   ],
+   [
+    "JS AGENCIAS DE VIAGENS E TURISMO LTDA",
+    0,
+    46
+   ],
+   [
+    "RIO CARIOCA TOUR TURISMO LIMITADA",
+    0,
+    45
    ],
    [
     "LUIZ FERNANDO BARRETO DE SOUZA",
@@ -189,27 +263,12 @@
     41
    ],
    [
-    "J. G. JORGE TURISMO",
-    0,
-    40
-   ],
-   [
-    "PEPE RIO TOURS LTDA",
-    0,
-    40
-   ],
-   [
     "GALLERY VIAGENS E TURISMO LTDA",
     0,
     39
    ],
    [
-    "GUSTAVO ELIAS ANDOLPHI LIZCANO",
-    0,
-    39
-   ],
-   [
-    "VICTOR HUGO VALERIANO",
+    "YURI EZEQUIEL SANTOS",
     0,
     39
    ],
@@ -219,17 +278,12 @@
     38
    ],
    [
-    "YURI EZEQUIEL SANTOS",
+    "MARCIO SALLES SERRA LIMA",
     0,
-    37
+    38
    ],
    [
     "ANA PAULA DE SOUSA",
-    0,
-    36
-   ],
-   [
-    "BRAZIL CONNECTION TURISMO RECEPTIVO LTDA",
     0,
     36
    ],
@@ -239,9 +293,9 @@
     36
    ],
    [
-    "BRAZIL EXPEDITION PASSEIOS TURISTICOS LTDA",
+    "RAFAEL NEVES DE ARAUJO",
     0,
-    33
+    34
    ],
    [
     "YAN CANDIDO BARBOSA SANTOS",
@@ -249,29 +303,24 @@
     33
    ],
    [
-    "RUHM TURISMO",
-    0,
-    32
-   ],
-   [
     "KINGS / KING TURISMO",
     0,
     30
    ],
    [
-    "RIO SUNNY TOURS TURISMO LTDA",
+    "THE SINGULAR CLUB LTDA",
     0,
-    30
+    28
    ],
    [
-    "RAFAEL NEVES DE ARAUJO",
+    "JOAO VITOR CAMPOS BARBOSA",
     0,
-    29
+    25
    ],
    [
-    "EL SHERPA TURISMO LTDA",
+    "PEGADA TOUR EXPERIENCE LTDA",
     0,
-    24
+    25
    ],
    [
     "FRANK HOPFE",
@@ -279,7 +328,7 @@
     24
    ],
    [
-    "RIO CARIOCA TOUR TURISMO LIMITADA",
+    "MARCELO CAETANO VIEIRA DA SILVA",
     0,
     24
    ],
@@ -289,19 +338,9 @@
     24
    ],
    [
-    "ERIKA SOUSA DE SA",
-    0,
-    23
-   ],
-   [
-    "JOAO VITOR CAMPOS BARBOSA",
-    0,
-    23
-   ],
-   [
-    "JS AGENCIAS DE VIAGENS E TURISMO LTDA",
-    0,
-    23
+    "APPAI",
+    23,
+    0
    ],
    [
     "LINDOMAR SOARES CARDOSO DE ANDRADE",
@@ -314,6 +353,21 @@
     22
    ],
    [
+    "3B TOUR AND TRAVEL LTDA",
+    19,
+    3
+   ],
+   [
+    "SILVANA DEL CARMEN AVACA",
+    0,
+    22
+   ],
+   [
+    "QUEL TOUR LTDA",
+    0,
+    21
+   ],
+   [
     "ALEXANDRE DE MORAES SERPA",
     0,
     20
@@ -324,22 +378,17 @@
     20
    ],
    [
-    "SILVANA DEL CARMEN AVACA",
-    0,
-    20
-   ],
-   [
     "ALESSANDRA ARMANDO NUNES",
     0,
     19
    ],
    [
-    "ILSON BARRETO",
+    "FELIX ACRUX TURISMO LTDA",
     0,
     19
    ],
    [
-    "MARCIO SALLES SERRA LIMA",
+    "ILSON BARRETO",
     0,
     19
    ],
@@ -359,12 +408,22 @@
     19
    ],
    [
+    "CITY TOUR RJ FRETAMENTO E TURISMO LTDA",
+    0,
+    18
+   ],
+   [
     "BEALOCAL TOURS OPERADORA LTDA",
     0,
     17
    ],
    [
     "JRT VIAGENS E TURISMO LTDA",
+    0,
+    17
+   ],
+   [
+    "MARCOS JOSE MONTEIRO",
     0,
     17
    ],
@@ -379,12 +438,7 @@
     17
    ],
    [
-    "QUEL TOUR LTDA",
-    0,
-    17
-   ],
-   [
-    "PEGADA TOUR EXPERIENCE LTDA",
+    "MILENA PAULA BARBOSA DA SILVA",
     0,
     16
    ],
@@ -404,14 +458,54 @@
     15
    ],
    [
+    "GO NOW TOURS",
+    13,
+    2
+   ],
+   [
     "JOSE GUILHERME ALVES DE MORAES",
     0,
     15
    ],
    [
-    "MARCELO CAETANO VIEIRA DA SILVA",
+    "L DE C HIPOLITO AGENCIA DE VIAGENS EIRELI",
     0,
     15
+   ],
+   [
+    "M A N BRITTO PASSEIOS TURISTICOS - ME",
+    0,
+    15
+   ],
+   [
+    "RHUANN RODRIGUES",
+    0,
+    15
+   ],
+   [
+    "RODRIGO PAIVA FREIRE",
+    0,
+    15
+   ],
+   [
+    "WELLINGTON LUIS DE FARIAS ARAUJO",
+    0,
+    15
+   ],
+   [
+    "CARLOS HENRIQUE ROSA DOS SANTOS",
+    0,
+    14
+   ],
+   [
+    "ICD - INGRESSO COM DESCONTO",
+    4,
+    10
+   ],
+   [
+    "NILSON ROSA JUNIOR",
+    3,
+    11
    ],
    [
     "TRAVEL E EXPERIENCES RJ LTDA",
@@ -419,17 +513,7 @@
     7
    ],
    [
-    "CITY TOUR RJ FRETAMENTO E TURISMO LTDA",
-    0,
-    13
-   ],
-   [
-    "MARCOS JOSE MONTEIRO",
-    0,
-    13
-   ],
-   [
-    "THE SINGULAR CLUB LTDA",
+    "ADRENALINA AGENCIA DE VIAGENS E TURISMO E LOCADORA",
     0,
     13
    ],
@@ -439,8 +523,8 @@
     13
    ],
    [
-    "APPAI",
-    12,
+    "W 40 EMPREENDIMENTOS IMOBILIARIOS LTDA",
+    13,
     0
    ],
    [
@@ -454,12 +538,22 @@
     12
    ],
    [
-    "MILENA PAULA BARBOSA DA SILVA",
+    "ARTUR GRIGORIYAN",
     0,
-    12
+    11
+   ],
+   [
+    "BENI KLEIN",
+    0,
+    11
    ],
    [
     "CREW ONLY LTDA",
+    0,
+    11
+   ],
+   [
+    "FLAVIA PELICIONI",
     0,
     11
    ],
@@ -479,32 +573,22 @@
     11
    ],
    [
-    "L DE C HIPOLITO AGENCIA DE VIAGENS EIRELI",
+    "LEONARDO SOLIDADE DOS SANTOS PEREIRA",
     0,
     11
    ],
    [
-    "NILSON ROSA JUNIOR",
-    3,
-    8
-   ],
-   [
-    "RODRIGO PAIVA FREIRE",
+    "LUCAS ALEXANDER MORAES DA COSTA",
     0,
     11
    ],
    [
-    "WELLINGTON LUIS DE FARIAS ARAUJO",
-    0,
-    11
+    "BILHETERIA.COM PRODUÇÕES E PROMOÇÕES",
+    10,
+    0
    ],
    [
     "CARLOS ALBERTO FIRMO ALVES",
-    0,
-    10
-   ],
-   [
-    "CARLOS HENRIQUE ROSA DOS SANTOS",
     0,
     10
    ],
@@ -529,11 +613,6 @@
     10
    ],
    [
-    "ICD - INGRESSO COM DESCONTO",
-    0,
-    10
-   ],
-   [
     "KAUE THADEU ALEIXO MARQUES",
     0,
     10
@@ -549,7 +628,12 @@
     10
    ],
    [
-    "RHUANN RODRIGUES",
+    "MARCELO VIEIRA MENDES",
+    0,
+    10
+   ],
+   [
+    "THIAGO ALVES DA SILVA",
     0,
     10
    ],
@@ -569,9 +653,34 @@
     10
    ],
    [
+    "ALAN DOS SANTOS MENEZES",
+    0,
+    9
+   ],
+   [
+    "CARLOS FREDERICO MAGALHAES PINI",
+    9,
+    0
+   ],
+   [
+    "FABRICIO PLACIDES ARTULANO",
+    0,
+    9
+   ],
+   [
+    "RAMON VIANA BARBOSA MOURA",
+    0,
+    9
+   ],
+   [
     "SEBASTIAO VERLINGUE DA SILVA FILHO",
     0,
     9
+   ],
+   [
+    "ADONAI COELHO DA SILVA AMORIM",
+    0,
+    8
    ],
    [
     "ANDRESSA PIRES AMARAL",
@@ -579,12 +688,7 @@
     8
    ],
    [
-    "ARTUR GRIGORIYAN",
-    0,
-    8
-   ],
-   [
-    "BILHETERIA.COM PRODUÇÕES E PROMOÇÕES",
+    "CLUB WEB SERVIÇOS DIGITAIS LTDA",
     8,
     0
    ],
@@ -609,12 +713,12 @@
     8
    ],
    [
-    "LUCAS ALEXANDER MORAES DA COSTA",
+    "LUCAS EMANUEL AYRES VALENTIM",
     0,
     8
    ],
    [
-    "LUCAS EMANUEL AYRES VALENTIM",
+    "MARIYA ANATOLEVNA LIPAGINA",
     0,
     8
    ],
@@ -624,14 +728,14 @@
     8
    ],
    [
-    "THIAGO ALVES DA SILVA",
-    0,
-    8
+    "ULISSES ARAUJO MATIAS",
+    1,
+    7
    ],
    [
-    "W 40 EMPREENDIMENTOS IMOBILIARIOS LTDA",
-    8,
-    0
+    "VIRGILIO OLIVEIRA PAPA",
+    0,
+    8
    ],
    [
     "WELLIGHTON DA SILVA DANTAS",
@@ -642,6 +746,11 @@
     "YANN NASCIMENTO DOS SANTOS",
     0,
     8
+   ],
+   [
+    "ADILSON JOHN DA SILVA LIMA",
+    0,
+    7
    ],
    [
     "ADRIELE SOUZA SANTOS",
@@ -659,17 +768,12 @@
     7
    ],
    [
-    "HIGH CLASS TAXI AEREO LTDA",
-    6,
-    1
-   ],
-   [
-    "LEONARDO CANDIDO OLIVEIRA",
+    "IGOR REIS BARROS",
     0,
     7
    ],
    [
-    "LEONARDO SOLIDADE DOS SANTOS PEREIRA",
+    "LEONARDO CANDIDO OLIVEIRA",
     0,
     7
    ],
@@ -679,7 +783,17 @@
     7
    ],
    [
-    "ALAN DOS SANTOS MENEZES",
+    "XODO TOUR VIAGENS E TURISMO LTDA",
+    0,
+    7
+   ],
+   [
+    "ANDERSON CHAVES DA COSTA",
+    0,
+    6
+   ],
+   [
+    "DIEGO ALMEIDA BARBOSA DA SILVA",
     0,
     6
    ],
@@ -690,11 +804,6 @@
    ],
    [
     "FABIO SILVA RIBEIRO",
-    0,
-    6
-   ],
-   [
-    "FLAVIA PELICIONI",
     0,
     6
    ],
@@ -714,11 +823,6 @@
     6
    ],
    [
-    "MARIYA ANATOLEVNA LIPAGINA",
-    0,
-    6
-   ],
-   [
     "MRCIO ALVES MENDES",
     0,
     6
@@ -727,6 +831,16 @@
     "RICARDO DA SILVA CALDEIRA",
     6,
     0
+   ],
+   [
+    "ROBSON DA COSTA PINTO",
+    0,
+    6
+   ],
+   [
+    "ROGERIO CARLOS ALMEIDA DE FARIAS",
+    0,
+    6
    ],
    [
     "RONALDO DE MORAES COUTO",
@@ -739,14 +853,24 @@
     6
    ],
    [
-    "VIRGILIO OLIVEIRA PAPA",
-    0,
-    6
+    "TIAGO AREIAS PINTO",
+    6,
+    0
    ],
    [
     "YURI MARTINS DE CARVALHO",
     0,
     6
+   ],
+   [
+    "ALAN NOBRE BANDEIRA DA SILVA",
+    0,
+    5
+   ],
+   [
+    "ALEANDRO LUCIO DA SILVA",
+    0,
+    5
    ],
    [
     "ALLAN RIBEIRO DO NASCIMENTO",
@@ -764,12 +888,17 @@
     5
    ],
    [
-    "FABRICIO PLACIDES ARTULANO",
+    "GLP TOUR LTDA",
     0,
     5
    ],
    [
-    "GLP TOUR LTDA",
+    "IGOR TELES",
+    5,
+    0
+   ],
+   [
+    "JONATHAN NOGUEIRA ABRAO",
     0,
     5
    ],
@@ -784,6 +913,21 @@
     5
    ],
    [
+    "MARCOS ALVES DE SOUZA MARQUES",
+    0,
+    5
+   ],
+   [
+    "NORMANDY AGENCIA DE VIAGEM E TURISMO LTDA",
+    5,
+    0
+   ],
+   [
+    "ORINTER TOUR & TRAVEL",
+    0,
+    5
+   ],
+   [
     "OTNIEL MORAIS DO NASCIMENTO",
     5,
     0
@@ -794,9 +938,9 @@
     5
    ],
    [
-    "ULISSES ARAUJO MATIAS",
-    1,
-    4
+    "RAFAEL MENDES DE PADUA",
+    0,
+    5
    ],
    [
     "VALDIR NEVES",
@@ -810,11 +954,6 @@
    ],
    [
     "CARLOS EDUARDO LEITE FERNANDES",
-    0,
-    4
-   ],
-   [
-    "DIEGO ALMEIDA BARBOSA DA SILVA",
     0,
     4
    ],
@@ -834,17 +973,12 @@
     4
    ],
    [
-    "FERNANDA COELHO DA SILVA",
+    "FABIO GONCALVES DOS SANTOS",
     0,
     4
    ],
    [
-    "GO NOW TOURS",
-    2,
-    2
-   ],
-   [
-    "IGOR REIS BARROS",
+    "FERNANDA COELHO DA SILVA",
     0,
     4
    ],
@@ -864,11 +998,6 @@
     4
    ],
    [
-    "RAMON VIANA BARBOSA MOURA",
-    0,
-    4
-   ],
-   [
     "RAPHAEL SOUSA CORREA",
     0,
     4
@@ -884,11 +1013,6 @@
     4
    ],
    [
-    "ROBSON DA COSTA PINTO",
-    0,
-    4
-   ],
-   [
     "VINICIUS ROCHA DE SOUSA",
     0,
     4
@@ -899,9 +1023,19 @@
     4
    ],
    [
-    "ALAN NOBRE BANDEIRA DA SILVA",
-    0,
-    3
+    "ANDERSON LOUREIRO MENDES",
+    3,
+    0
+   ],
+   [
+    "CHARLOTTE LOPES",
+    3,
+    0
+   ],
+   [
+    "CLAUDIO DA SILVA MIGUEZ",
+    3,
+    0
    ],
    [
     "DIOCELIO FELIX DO NASCIMENTO",
@@ -912,6 +1046,11 @@
     "FRANCISCO COSTA DE PAULA",
     0,
     3
+   ],
+   [
+    "GABRIEL MORAIS DE OLIVEIRA",
+    3,
+    0
    ],
    [
     "JORGE PAULO REZENDE DA SILVA",
@@ -927,6 +1066,11 @@
     "LUIZ EUGÊNIO RAMOS FELISBERTO",
     0,
     3
+   ],
+   [
+    "M. G. DE LIMA TURISMO",
+    3,
+    0
    ],
    [
     "MARCELO SALOMAO MIGUEL",
@@ -949,32 +1093,37 @@
     3
    ],
    [
+    "THIAGO TRAVASSOS FORTUNA",
+    3,
+    0
+   ],
+   [
+    "ULYSSES DINIZ",
+    0,
+    3
+   ],
+   [
     "VICTOR CASTRO VIEIRA DA CUNHA",
     3,
     0
    ],
    [
-    "3B TOUR AND TRAVEL LTDA",
-    2,
-    0
-   ],
-   [
-    "ADILSON JOHN DA SILVA LIMA",
-    0,
-    2
-   ],
-   [
-    "ADRENALINA AGENCIA DE VIAGENS E TURISMO E LOCADORA",
-    0,
-    2
-   ],
-   [
-    "ALEANDRO LUCIO DA SILVA",
-    0,
-    2
-   ],
-   [
     "ALEXANDRE FERREIRA NEUMANN",
+    0,
+    2
+   ],
+   [
+    "ALVARO JUNIO LESSA BARBOSA",
+    0,
+    2
+   ],
+   [
+    "ANNA RATOVA",
+    0,
+    2
+   ],
+   [
+    "ANTONIO CARDOSO DOS SANTOS SILVA",
     0,
     2
    ],
@@ -999,12 +1148,22 @@
     2
    ],
    [
+    "CAIO VIANNA ROCHA PITTA AZEVEDO",
+    0,
+    2
+   ],
+   [
     "CARLOS ALBERTO NASCIMENTO JANSEN",
     0,
     2
    ],
    [
     "CLAUDIO EDUARDO DE MORAES",
+    0,
+    2
+   ],
+   [
+    "CLEBER NEVES DA SILVA FERREIRA",
     0,
     2
    ],
@@ -1034,12 +1193,12 @@
     2
    ],
    [
-    "JONAS JORGE MARINHO BEZERRA",
+    "JOAO VICTOR BASILIO DE MORAES SOBRINHO",
     0,
     2
    ],
    [
-    "JONATHAN NOGUEIRA ABRAO",
+    "JONAS JORGE MARINHO BEZERRA",
     0,
     2
    ],
@@ -1060,6 +1219,16 @@
    ],
    [
     "LEONARDO MOURA DE OLIVEIRA DE JESUS",
+    0,
+    2
+   ],
+   [
+    "LUCIANA ALVES DO NASCIMENTO",
+    0,
+    2
+   ],
+   [
+    "LUIZ ANDRE MONTEIRO GALDINO DOS SANTOS",
     0,
     2
    ],
@@ -1104,6 +1273,11 @@
     2
    ],
    [
+    "PAULO WAGNER DA SILVA BRANDÃO",
+    2,
+    0
+   ],
+   [
     "PEDRO LEO TOUR SERVICOS LTDA",
     0,
     2
@@ -1114,17 +1288,17 @@
     2
    ],
    [
-    "RAFAEL MENDES DE PADUA",
-    0,
-    2
-   ],
-   [
     "RENAN MORAIS DOS SANTOS",
     0,
     2
    ],
    [
     "RIO ALTERNATIVE TOUR",
+    0,
+    2
+   ],
+   [
+    "ROMUALDO DA SILVA COSTA",
     0,
     2
    ],
@@ -1173,8 +1347,10 @@
  "arquivos": {
   "A01": "AQUA_DEZ_2026_provisorio.csv",
   "A02": "AQUA_DEZ_2026_provisorio.csv",
+  "A03": "AQUA_DEZ_2026_provisorio.csv",
   "P01": "PAI_DEZ_2026_provisorio.csv",
-  "P02": "PAI_DEZ_2026_provisorio.csv"
+  "P02": "PAI_DEZ_2026_provisorio.csv",
+  "P03": "PAI_DEZ_2026_provisorio.csv"
  },
  "avisos": [],
  "fonteTrade": "regra espelho (regra da Bia: bruto do Drive + CARD)",
