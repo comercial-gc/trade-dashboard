@@ -8223,7 +8223,7 @@
   },
   "2026-12": {
    "fonte": "regra espelho (regra da Bia: bruto do Drive + CARD)",
-   "ate": "2026-12-03",
+   "ate": "2026-12-04",
    "A": {
     "2026-12-01": [
      327.0,
@@ -8311,8 +8311,8 @@
    },
    "P": {
     "2026-12-01": [
-     2236.0,
-     178647.5,
+     2249.0,
+     179804.5,
      0.0,
      0.0
     ],
@@ -8323,8 +8323,8 @@
      0.0
     ],
     "2026-12-03": [
-     1246.0,
-     98368.0,
+     1252.0,
+     98902.0,
      0.0,
      0.0
     ]
@@ -8439,6 +8439,7 @@
      "YAN CANDIDO BARBOSA SANTOS": 2.0,
      "DIEGO ALMEIDA BARBOSA DA SILVA": 4.0,
      "MIGUEL LEONARDO PEPE QUERALES TURISMO E COMERCIO": 87.0,
+     "PAINEIRAS-CORCOVADO LTDA": 13.0,
      "BRAZIL OFFICIAL DMC TOURS GROUP AND EVENTS LTDA": 74.0,
      "M�RCIO ALVES MENDES": 4.0,
      "DOUGLAS PIENTZNAUER DE MORAES 18497172736": 10.0,
@@ -8656,6 +8657,7 @@
      "VIRGILIO OLIVEIRA PAPA": 2.0,
      "28.488.394 ANTONIO CARDOSO DOS SANTOS SILVA": 2.0,
      "CITY TOUR RJ FRETAMENTO E TURISMO LTDA": 5.0,
+     "PAINEIRAS-CORCOVADO LTDA": 6.0,
      "BRAZIL EXPEDITION PASSEIOS TURISTICOS LTDA": 15.0,
      "CLEBER NEVES DA SILVA FERREIRA": 2.0,
      "Flavia Pelicioni": 5.0,
@@ -8704,5 +8706,5 @@
    }
   }
  },
- "gerado_em": "2026-12-04T19:13:30Z"
+ "gerado_em": "2026-12-05T14:05:36Z"
 }
